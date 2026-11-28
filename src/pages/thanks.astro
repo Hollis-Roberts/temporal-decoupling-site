@@ -1,12 +1,36 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="Thank You" description="Your message has been received.">
-  <section class="container" style="padding-top: 4rem; padding-bottom: 4rem;">
-    <div style="max-width: 760px; margin: 0 auto; background: #fff; padding: 2rem; border-radius: 16px; box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08); text-align: center;">
-      <h1>Thank You</h1>
-      <p style="margin-bottom: 1.5rem; color: #475569;">Your message has been sent successfully. I’ll review it and get back to you shortly.</p>
-      <a href="/" class="btn">Return Home</a>
+
+<BaseLayout title="Enquiry Received | Temporal Decoupling Framework">
+  <section class="max-w-4xl mx-auto px-4 py-24 text-center space-y-6">
+    
+    <!-- SUCCESS ICON -->
+    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#dfaa5b]/15 text-[#dfaa5b] border border-[#dfaa5b]/30">
+      <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+      </svg>
     </div>
+    
+    <!-- HEADING -->
+    <h1 class="font-serif text-3xl sm:text-4xl font-medium text-[#f2ece1]">
+      Research Enquiry Received
+    </h1>
+    
+    <!-- MESSAGE -->
+    <p class="text-sm text-[#9ba8bf] max-w-lg mx-auto leading-relaxed font-mono">
+      Thank you for reaching out. Your transmission has been logged and routed to our research group. We will review your correspondence shortly.
+    </p>
+
+    <!-- RETURN BUTTON -->
+    <div class="pt-4">
+      <a 
+        href="/" 
+        class="inline-block min-h-[44px] px-6 py-3 rounded bg-transparent hover:bg-[#17243c] border border-[#384d73] text-[#f2ece1] font-mono text-xs uppercase tracking-[0.04em] transition-all"
+      >
+        Return to Home Page
+      </a>
+    </div>
+
   </section>
 </BaseLayout>

@@ -35,7 +35,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 >
  <!-- INVISIBLE HONEYPOT FIELD FOR BOT PROTECTION -->
   <input type="text" name="_gotcha" style="display:none !important" tabindex="-1" autocomplete="off" />
-    
+  
+  <!-- FORMSPREE REDIRECT URL (Use your live domain or Cloudflare pages URL) -->
+  <input type="hidden" name="_next" value="[suspicious link removed]" />
+  
 <div class="space-y-1">
     <label for="name" class="block font-mono text-xs text-[#9ba8bf]">Full Name *</label>
     <input type="text" id="name" name="name" required class="w-full p-2.5 rounded bg-[#0a101d] border border-[#21304d] text-xs text-[#f2ece1]" />
