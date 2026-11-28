@@ -13,14 +13,15 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
-    "@astrojs/tailwind": "^6.0.2",
     "astro": "^6.4.2",
     "reading-time": "^1.5.0",
     "tailwindcss": "^3.4.19"
   },
   "devDependencies": {
     "@astrojs/netlify": "^7.0.11",
+    "autoprefixer": "^10.7.1",
     "katex": "^0.17.0",
+    "postcss": "^8.5.34",
     "rehype-katex": "^7.0.1",
     "remark-gfm": "^4.0.1",
     "remark-math": "^6.0.0"
