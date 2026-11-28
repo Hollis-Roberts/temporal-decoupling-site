@@ -28,71 +28,33 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           Send an Academic Inquiry
         </h2>
 
-        <form class="space-y-4" onsubmit="event.preventDefault(); alert('Thank you for your message. Academic correspondence is reviewed periodically.');">
-          <div class="space-y-2">
-            <label for="name" class="block text-xs font-mono text-slate-300">Full Name & Honorific</label>
-            <input 
-              type="text" 
-              id="name" 
-              placeholder="Dr. Jane Doe"
-              required 
-              class="w-full px-4 py-2.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-100 text-sm focus:border-cyan-500 focus:outline-none transition-colors"
-            />
-          </div>
+        <form 
+  action="https://formspree.io/f/xbdbvdzw" 
+  method="POST"
+  class="space-y-4"
+>
+ <!-- INVISIBLE HONEYPOT FIELD FOR BOT PROTECTION -->
+  <input type="text" name="_gotcha" style="display:none !important" tabindex="-1" autocomplete="off" />
+    
+<div class="space-y-1">
+    <label for="name" class="block font-mono text-xs text-[#9ba8bf]">Full Name *</label>
+    <input type="text" id="name" name="name" required class="w-full p-2.5 rounded bg-[#0a101d] border border-[#21304d] text-xs text-[#f2ece1]" />
+  </div>
 
-          <div class="space-y-2">
-            <label for="affiliation" class="block text-xs font-mono text-slate-300">Institutional Affiliation</label>
-            <input 
-              type="text" 
-              id="affiliation" 
-              placeholder="Department of Physics, University / Lab"
-              class="w-full px-4 py-2.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-100 text-sm focus:border-cyan-500 focus:outline-none transition-colors"
-            />
-          </div>
+  <div class="space-y-1">
+    <label for="email" class="block font-mono text-xs text-[#9ba8bf]">Email Address *</label>
+    <input type="email" id="email" name="email" required class="w-full p-2.5 rounded bg-[#0a101d] border border-[#21304d] text-xs text-[#f2ece1]" />
+  </div>
 
-          <div class="space-y-2">
-            <label for="email" class="block text-xs font-mono text-slate-300">Institutional Email Address</label>
-            <input 
-              type="email" 
-              id="email" 
-              placeholder="j.doe@university.edu"
-              required 
-              class="w-full px-4 py-2.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-100 text-sm focus:border-cyan-500 focus:outline-none transition-colors"
-            />
-          </div>
+  <div class="space-y-1">
+    <label for="message" class="block font-mono text-xs text-[#9ba8bf]">Message *</label>
+    <textarea id="message" name="message" rows="4" required class="w-full p-2.5 rounded bg-[#0a101d] border border-[#21304d] text-xs text-[#f2ece1]"></textarea>
+  </div>
 
-          <div class="space-y-2">
-            <label for="subject" class="block text-xs font-mono text-slate-300">Topic / Area of Inquiry</label>
-            <select 
-              id="subject" 
-              class="w-full px-4 py-2.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-300 text-sm focus:border-cyan-500 focus:outline-none transition-colors"
-            >
-              <option>Peer-Review & Mathematical Audit</option>
-              <option>Experimental Collaboration (L2 Qubit / Detector)</option>
-              <option>Hadronic Mass Derivations</option>
-              <option>Cosmological Refraction & Hubble Tension</option>
-              <option>General Academic Discussion</option>
-            </select>
-          </div>
-
-          <div class="space-y-2">
-            <label for="message" class="block text-xs font-mono text-slate-300">Message / Inquiry Details</label>
-            <textarea 
-              id="message" 
-              rows="4" 
-              placeholder="Detail your inquiry, review comments, or proposal..."
-              required 
-              class="w-full px-4 py-2.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-100 text-sm focus:border-cyan-500 focus:outline-none transition-colors"
-            ></textarea>
-          </div>
-
-          <button 
-            type="submit" 
-            class="w-full py-3 rounded-lg bg-cyan-500 text-slate-950 font-semibold text-sm hover:bg-cyan-400 transition-colors shadow-lg shadow-cyan-500/20"
-          >
-            Submit Correspondence
-          </button>
-        </form>
+  <button type="submit" class="min-h-[44px] px-5 py-2.5 rounded bg-[#dfaa5b] hover:bg-[#f5dcb0] text-[#0a101d] font-mono text-xs uppercase tracking-[0.04em] font-medium transition-all">
+    Send Research Enquiry
+  </button>
+</form>
       </div>
 
       <!-- DIRECT CHANNELS & OPEN REPOSITORY CARD -->
