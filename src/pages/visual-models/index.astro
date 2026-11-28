@@ -1,70 +1,85 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const models = [
+  {
+    title: 'Flow-Tube Emergence & Vector Topology',
+    badge: '3D Vector Topology',
+    badgeColor: 'border-cyan-500/30 bg-cyan-500/10 text-cyan-400',
+    desc: 'Simulates the emergence of continuous 3D vector flow-lines as the 4D timeline membrane sweeps across stationary topological anchors in the Timeless Sea.',
+    link: '/visual-models/flow-tubes',
+    stat: 'q = e · sin(θ)'
+  },
+  {
+    title: 'Double-Prism Hubble Refraction Explorer',
+    badge: 'Cosmology & Refraction',
+    badgeColor: 'border-blue-500/30 bg-blue-500/10 text-blue-400',
+    desc: 'Calculates line-of-sight causal layer refraction across Phase D (Local), Phase C (Cosmic Web), and Phase B (Void) to resolve the 5-sigma Hubble tension.',
+    link: '/visual-models/hubble-refraction',
+    stat: '73.04 → 66.99 km/s/Mpc'
+  },
+  {
+    title: 'Hadronic Mass Synthesis (Proton Model)',
+    badge: 'Class 1 Baryons',
+    badgeColor: 'border-amber-500/30 bg-amber-500/10 text-amber-400',
+    desc: 'Interactive mass breakdown deriving the 938.27 MeV proton rest mass from bare constituent seeds, 3D bulk cavitation drag, and the 1.0442 Master-Lock identity.',
+    link: '/particles/proton',
+    stat: 'M_p = 938.27 MeV'
+  },
+  {
+    title: 'Quantum Topology & Phase-Slip Tunnelling',
+    badge: 'Quantum Hydrodynamics',
+    badgeColor: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400',
+    desc: 'Replaces wavefunction collapse with open vector flow-tubes, mapping 720-degree spinor geometry and 250x L2 space qubit coherence extension.',
+    link: '/visual-models/quantum-topology',
+    stat: 'L2 Coherence 250x'
+  }
+];
 ---
-<BaseLayout title="Visual Models" description="Mechanical visualizations of the Temporal Decoupling framework.">
-  <article class="container" style="padding-top: 4rem; padding-bottom: 4rem;">
-    <h1>Visual Models</h1>
-    <p class="lead">Detailed mechanical mappings of the theory. These models visualize the temporal gradient, flowlines, and quantum topology without introducing new claims. All visualizations are strictly geometric—no new mathematics.</p>
+
+<BaseLayout 
+  title="Interactive Visual Models & Hydrodynamic Simulators | Temporal Decoupling"
+  description="Interactive visual models simulating flow-tube emergence, double-prism cosmological refraction, hadronic mass synthesis, and quantum topology."
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem;">
-      
-      <!-- Model 1: Nested Chronometric Architecture -->
-      <a href="/visual-models/chronometric-architecture/" style="text-decoration: none; color: inherit;">
-        <div style="background: #fff; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; transition: transform 0.2s;">
-          <h3 style="margin-top: 0; color: #0F172A;">1. Nested Chronometric Architecture</h3>
-          <p style="color: #475569; margin-bottom: 0;">The A-B-C-D timeline layers: how Phase B (Void) encloses Phase C (Threshold), which encloses Phase D (Local Time). Shows where dark matter resides.</p>
-        </div>
-      </a>
-
-      <!-- Model 2: Hydrodynamic Particle Topology -->
-      <a href="/visual-models/particle-topology/" style="text-decoration: none; color: inherit;">
-        <div style="background: #fff; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; transition: transform 0.2s;">
-          <h3 style="margin-top: 0; color: #0F172A;">2. Hydrodynamic Particle Topology</h3>
-          <p style="color: #475569; margin-bottom: 0;">Dual-dial system: Intersection depth (mass) and tilt (charge). Shows matter/antimatter symmetry and the 45° dark matter lock.</p>
-        </div>
-      </a>
-
-      <!-- Model 3: Interactive Particle Simulator (NEW) -->
-      <a href="/visual-models/particle-simulator/" style="text-decoration: none; color: inherit;">
-        <div style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); border: 1px solid #334155; transition: transform 0.2s; color: #fff;">
-          <h3 style="margin-top: 0; color: #38bdf8;">🎮 Interactive Particle Simulator</h3>
-          <p style="color: #cbd5e1; margin-bottom: 0.5rem;">Build particles using the Dual-Dial system. Populate the map, observe the 45° lock, and simulate entanglement mechanics in real-time.</p>
-          <span style="font-size: 0.8rem; color: #f59e0b; font-weight: bold;">▶ Click to Launch App</span>
-        </div>
-      </a>
-
-      <!-- Model 4: Temporal Pulse Propulsion -->
-      <a href="/visual-models/pulse-propulsion/" style="text-decoration: none; color: inherit;">
-        <div style="background: #fff; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; transition: transform 0.2s;">
-          <h3 style="margin-top: 0; color: #0F172A;">4. Temporal Pulse Propulsion</h3>
-          <p style="color: #475569; margin-bottom: 0;">Interactive simulation: How pulsing acceleration resets temporal resistance, enabling efficient approach to light speed.</p>
-        </div>
-      </a>
-
-      <!-- Model 5: Flowline Entanglement -->
-      <a href="/visual-models/flowline-entanglement/" style="text-decoration: none; color: inherit;">
-        <div style="background: #fff; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; transition: transform 0.2s;">
-          <h3 style="margin-top: 0; color: #0F172A;">5. Flowline Entanglement</h3>
-          <p style="color: #475569; margin-bottom: 0;">How measurement bisects flowlines, creating mirror states across the temporal cut. Entry/Exit points as geometric conjugates.</p>
-        </div>
-      </a>
-
-      <!-- Model 6: Gravity Bulge vs. Well -->
-      <a href="/visual-models/gravity-bulge/" style="text-decoration: none; color: inherit;">
-        <div style="background: #fff; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; transition: transform 0.2s;">
-          <h3 style="margin-top: 0; color: #0F172A;">6. Gravity: Bulge vs. Well</h3>
-          <p style="color: #475569; margin-bottom: 0;">Side-by-side comparison: Standard GR "well" vs. Temporal Decoupling "bulge". Identical weak-field math, inverted causal mechanism.</p>
-        </div>
-      </a>
-
-      <!-- Model 7: L2 Coherence Prediction -->
-      <a href="/visual-models/l2-prediction/" style="text-decoration: none; color: inherit;">
-        <div style="background: #fff; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; transition: transform 0.2s;">
-          <h3 style="margin-top: 0; color: #0F172A;">7. L2 Qubit Coherence Test</h3>
-          <p style="color: #475569; margin-bottom: 0;">Visual explanation of the primary falsifiable test: Why qubits at L2 should show 10x-250x coherence improvement.</p>
-        </div>
-      </a>
-
+    <!-- PAGE HEADER -->
+    <div class="max-w-3xl mb-12 space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-xs font-mono text-cyan-400">
+        Interactive Suite
+      </div>
+      <h1 class="text-4xl font-extrabold tracking-tight text-slate-100">
+        Hydrodynamic Visual Models & Simulators
+      </h1>
+      <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+        Explore interactive mathematical visualizers demonstrating zero-parameter subatomic mass synthesis, line-of-sight cosmological refraction, and 3D vector flow-tube mechanics.
+      </p>
     </div>
-  </article>
+
+    <!-- MODELS GRID -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+      {models.map((model) => (
+        <div class="p-8 rounded-2xl bg-slate-900 border border-slate-800 hover:border-cyan-500/40 transition-all flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono border ${model.badgeColor}`}>
+              {model.badge}
+            </div>
+            <h2 class="text-2xl font-bold text-slate-100">{model.title}</h2>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">{model.desc}</p>
+          </div>
+
+          <div class="pt-6 border-t border-slate-800/80 flex items-center justify-between">
+            <span class="font-mono text-xs text-cyan-300">{model.stat}</span>
+            <a 
+              href={model.link} 
+              class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-1"
+            >
+              Launch Simulator →
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+
+  </div>
 </BaseLayout>

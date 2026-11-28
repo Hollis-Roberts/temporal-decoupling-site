@@ -1,0 +1,2145 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Hadronic Mass Synthesis &amp; Flow-Tube Emergence"
+  description="Interactive hadronic mass synthesis and flow-tube emergence visualiser for the Substrate Framework."
+>
+  <Fragment slot="head">
+    <meta name="artifact-type" content="tool" />
+    <meta name="design-style" content="nocturne" />
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  </Fragment>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Nocturne style tokens */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+
+      /* 2. Domain semantic tokens (Quark flavors & continuum states) */
+      --quark-up: #5fd0f5;
+      --quark-up-tint: rgba(95, 208, 245, 0.14);
+      --quark-up-border: rgba(95, 208, 245, 0.42);
+      --quark-down: #f0b14b;
+      --quark-down-tint: rgba(240, 177, 75, 0.14);
+      --quark-down-border: rgba(240, 177, 75, 0.44);
+      --phase-b-bg: rgba(10, 16, 29, 0.95);
+      --phase-c-bg: rgba(15, 24, 42, 0.92);
+      --phase-d-bg: rgba(21, 34, 58, 0.94);
+      --sigma-glow: rgba(124, 196, 232, 0.35);
+      --canvas-glow-neutron: rgba(82, 209, 156, 0.16);
+      --canvas-glow-proton: rgba(124, 196, 232, 0.15);
+      --canvas-glow-edge: rgba(10, 16, 29, 0);
+      --canvas-sheath: rgba(124, 196, 232, 0.05);
+      --canvas-overlay-bg: rgba(14, 22, 38, 0.92);
+
+      /* 3. Shared foundation tokens */
+      --positive: #52d19c;
+      --positive-tint: color-mix(in srgb, var(--positive) 13%, transparent);
+      --positive-border: color-mix(in srgb, var(--positive) 38%, transparent);
+      --warning: #e07a5f;
+      --warning-tint: color-mix(in srgb, var(--warning) 13%, transparent);
+      --focus: var(--primary);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.85rem, 1.4rem + 1.5vw, 2.55rem);
+      --headline-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.65rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1280px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Hero Header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-lg);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    .hero-lede {
+      color: var(--on-surface-variant);
+      max-width: 72ch;
+      margin: var(--space-sm) 0 0 0;
+      font-size: var(--body-size);
+    }
+
+    /* Primary Simulator Workspace (Asymmetric 2-col) */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .panel-compact {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    /* Control Strip & Toggles */
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .segmented-group {
+      display: inline-flex;
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .btn-segment {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: none;
+      border-radius: calc(var(--rounded) - 1px);
+      background: transparent;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-in-out),
+                  color var(--dur-micro) var(--ease-in-out);
+    }
+    .btn-segment:hover {
+      color: var(--on-surface);
+      background: var(--surface-container-high);
+    }
+    .btn-segment[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+    }
+
+    .btn-action {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-in-out),
+                  border-color var(--dur-micro) var(--ease-in-out),
+                  color var(--dur-micro) var(--ease-in-out);
+    }
+    .btn-action:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-action[aria-pressed="true"] {
+      background: var(--sky-tint);
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+
+    .utility-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Flavor Legend Bar */
+    .flavor-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+    }
+
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    .swatch-up {
+      width: 12px;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background: var(--quark-up);
+      box-shadow: 0 0 0 2px var(--quark-up-tint);
+      flex-shrink: 0;
+    }
+
+    .swatch-down {
+      width: 12px;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background: var(--quark-down);
+      box-shadow: 0 0 0 2px var(--quark-down-tint);
+      flex-shrink: 0;
+    }
+
+    .swatch-spine {
+      width: 18px;
+      height: 3px;
+      border-radius: var(--rounded-full);
+      background: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+
+    .legend-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Canvas Observation Well */
+    .observation-well {
+      position: relative;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      min-height: 540px;
+      height: 540px;
+    }
+
+    #flowTubeCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    /* Step-Through Sequence Controls */
+    .step-controls {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .step-btn {
+      text-align: left;
+      min-height: 60px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-in-out),
+                  border-color var(--dur-micro) var(--ease-in-out);
+    }
+    .step-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .step-btn[aria-pressed="true"] {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+    }
+
+    .step-btn-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .step-btn-title {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .step-btn-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Guided Caption Box below Canvas */
+    .step-caption-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--primary);
+      border-top: var(--hairline);
+      border-right: var(--hairline);
+      border-bottom: var(--hairline);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+
+    .step-caption-heading {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .step-caption-body {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: var(--body-size);
+    }
+
+    /* Right Rail: Hero Result & Arithmetic Ledger */
+    .telemetry-rail {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .hero-metric-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      background-image: var(--brass-glow);
+    }
+
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0;
+    }
+
+    .hero-mass-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    .hero-mass-value {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: clamp(2.1rem, 1.7rem + 1.2vw, 2.75rem);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .hero-mass-unit {
+      font-family: var(--font-label);
+      font-size: var(--subhead-size);
+      color: var(--primary);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .badge {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+
+    .badge-mint {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border: 1px solid var(--positive-border);
+    }
+
+    /* Arithmetic Ledger Box */
+    .ledger-panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .ledger-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+      margin-bottom: var(--space-md);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .strand-pills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .strand-pill {
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+      transition: opacity var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+
+    .strand-pill.is-up {
+      border-color: var(--quark-up-border);
+      background: linear-gradient(180deg, var(--quark-up-tint), var(--background));
+    }
+
+    .strand-pill.is-down {
+      border-color: var(--quark-down-border);
+      background: linear-gradient(180deg, var(--quark-down-tint), var(--background));
+    }
+
+    .strand-pill.is-dimmed {
+      opacity: 0.32;
+    }
+
+    .strand-pill-layer {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .strand-pill-name {
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin-top: 2px;
+    }
+
+    .strand-pill-val {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+    }
+
+    .ledger-table tr {
+      border-bottom: var(--hairline);
+    }
+    .ledger-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .ledger-table td {
+      padding: var(--space-sm) 0;
+      vertical-align: top;
+    }
+
+    .ledger-label {
+      color: var(--on-surface);
+      padding-right: var(--space-sm);
+    }
+
+    .ledger-sub {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    .ledger-val {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    .ledger-row-highlight td {
+      background: var(--brass-tint);
+      padding: var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .ledger-row-final td {
+      padding-top: var(--space-md);
+      border-top: var(--hairline-strong);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .ledger-row-muted {
+      opacity: 0.48;
+    }
+
+    .splitting-callout {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+
+    .splitting-delta {
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    /* Supporting Explanatory Grid */
+    .narrative-section {
+      display: grid;
+      gap: var(--space-lg);
+      margin-top: var(--space-sm);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .layer-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .layer-card-title {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 500;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .layer-card p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    .formula-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      overflow-x: auto;
+    }
+
+    .formula-accent {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .formula-sky {
+      color: var(--tertiary);
+    }
+
+    .formula-mint {
+      color: var(--positive);
+    }
+
+    .two-col-detail {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .comparison-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .comparison-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--hairline);
+      font-size: 0.9rem;
+    }
+    .comparison-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .mono-val {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Footer Sources */
+    .sources-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    .sources-footer p {
+      margin: var(--space-xs) 0 0 0;
+      max-width: 80ch;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 980px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .observation-well {
+        min-height: 480px;
+        height: 480px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .panel, .hero-metric-card, .ledger-panel, .layer-card {
+        padding: var(--space-md);
+      }
+      .step-controls {
+        grid-template-columns: 1fr;
+      }
+      .strand-pills {
+        grid-template-columns: 1fr;
+      }
+      .observation-well {
+        min-height: 440px;
+        height: 440px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+  <div class="page-grid">
+    <!-- Hero Header -->
+    <header class="hero-header">
+      <p class="deck-brass">Substrate Framework (v11.0) · Quantum Hydrodynamics &amp; Continuum Topology</p>
+      <h1 class="title">Hadronic Mass Synthesis &amp; <em>Flow-Tube</em> Emergence</h1>
+      <p class="hero-lede">
+        Explore how a stationary worldline in the Timeless Sea builds its 3-locus hadronic anchor across causal density layers—incrementing from a single Down quark strand in Phase B to a braided 3-strand baryon in Phase D—while projecting electric charge onto the sweeping timeline membrane&nbsp;&Sigma; and locking exact rest mass through the Master-Lock identity (<em>M</em>&nbsp;=&nbsp;1.0442).
+      </p>
+    </header>
+
+    <!-- Primary Interactive Workspace -->
+    <div class="workspace-grid">
+      <!-- Left: Canvas Animation Stage & Step Controls -->
+      <section class="panel" aria-label="Flow-Tube Emergence Visualiser">
+        <div class="toolbar-row">
+          <div class="segmented-group" role="group" aria-label="Hadron configuration">
+            <button type="button" id="btnProton" class="btn-segment" aria-pressed="true" onclick="selectHadron('proton')">
+              Proton (uud)
+            </button>
+            <button type="button" id="btnNeutron" class="btn-segment" aria-pressed="false" onclick="selectHadron('neutron')">
+              Neutron (udd)
+            </button>
+          </div>
+
+          <div class="utility-actions">
+            <button type="button" id="btnChargeOverlay" class="btn-action" aria-pressed="true" onclick="toggleChargeOverlay()">
+              <i data-lucide="compass" aria-hidden="true"></i>
+              <span>Charge Projection</span>
+            </button>
+            <button type="button" id="btnPlayPause" class="btn-action" aria-pressed="true" onclick="toggleAnimation()">
+              <i data-lucide="pause" aria-hidden="true"></i>
+              <span id="playPauseLabel">Pause Flow</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quark Flavor Key Legend -->
+        <div class="flavor-legend" aria-label="Quark flavour colour legend">
+          <div class="legend-items">
+            <span class="legend-chip">
+              <span class="swatch-up" aria-hidden="true"></span>
+              <span><strong>Up (u)</strong> · 2.16 MeV · &theta;<sub>u</sub> = +41.81&deg; (+2/3e)</span>
+            </span>
+            <span class="legend-chip">
+              <span class="swatch-down" aria-hidden="true"></span>
+              <span><strong>Down (d)</strong> · 4.67 MeV · &theta;<sub>d</sub> = &minus;19.47&deg; (&minus;1/3e)</span>
+            </span>
+            <span class="legend-chip">
+              <span class="swatch-spine" aria-hidden="true"></span>
+              <span>Vector Spine u<sub>flow</sub> = (&hbar;/m)&nabla;S</span>
+            </span>
+          </div>
+          <span class="legend-hint">Click any layer band to inspect</span>
+        </div>
+
+        <!-- Canvas Well -->
+        <div class="observation-well" id="canvasWell">
+          <canvas id="flowTubeCanvas" aria-label="Interactive animation of a tilted flow-tube passing through Phase B, Phase C, and Phase D with 1, 2, and 3 braided helical quark strands"></canvas>
+        </div>
+
+        <!-- Step-Through Sequence Buttons -->
+        <div class="step-controls" role="group" aria-label="Causal layer step sequence">
+          <button type="button" id="btnStep1" class="step-btn" aria-pressed="false" onclick="selectStep(1)">
+            <span class="step-btn-kicker">Step 1 · L<sub>c</sub> = 1</span>
+            <span class="step-btn-title">Phase B Void</span>
+            <span class="step-btn-meta">1 strand (d locus)</span>
+          </button>
+          <button type="button" id="btnStep2" class="step-btn" aria-pressed="false" onclick="selectStep(2)">
+            <span class="step-btn-kicker">Step 2 · L<sub>c</sub> = 2</span>
+            <span class="step-btn-title">Phase C Buffer</span>
+            <span class="step-btn-meta">2 strands (d + u<sub>1</sub>)</span>
+          </button>
+          <button type="button" id="btnStep3" class="step-btn" aria-pressed="true" onclick="selectStep(3)">
+            <span class="step-btn-kicker">Step 3 · L<sub>c</sub> = 3</span>
+            <span class="step-btn-title">Phase D Core</span>
+            <span class="step-btn-meta" id="step3Meta">3 braided (uud)</span>
+          </button>
+        </div>
+
+        <!-- Guided Caption Box -->
+        <div class="step-caption-box" aria-live="polite">
+          <p class="step-caption-heading" id="captionHeading">Step 3 · Phase D Local Time Core (L<sub>c</sub> = 3 Anchor)</p>
+          <p class="step-caption-body" id="captionBody">
+            Loading layer description…
+          </p>
+        </div>
+      </section>
+
+      <!-- Right: Hero Readout & Interactive Arithmetic Ledger Box -->
+      <aside class="telemetry-rail" aria-label="Mass Synthesis Arithmetic Ledger">
+        <!-- Headline Result Card -->
+        <div class="hero-metric-card">
+          <p class="coord-label" id="heroLabel">SYNTHESISED BOUND REST MASS · PROTON (uud)</p>
+          <div class="hero-mass-row">
+            <p class="hero-mass-value" id="heroMassValue">938.27 <span class="hero-mass-unit">MeV</span></p>
+            <span class="badge badge-mint" id="heroMatchBadge">CODATA 938.272 MeV</span>
+          </div>
+          <div class="badge-row">
+            <span class="badge" id="heroChargeBadge">Net Charge: +1e (+1.000e)</span>
+            <span class="badge badge-brass" id="heroDepthBadge">Causal Depth: L<sub>c</sub> = 3</span>
+            <span class="badge" id="heroDragBadge">Cavitation Drag: 888.00 MeV</span>
+          </div>
+        </div>
+
+        <!-- Arithmetic Ledger Box -->
+        <div class="ledger-panel">
+          <div class="ledger-header">
+            <h2 class="section-title">Arithmetic Ledger</h2>
+            <span class="coord-label">M = 1.0442</span>
+          </div>
+
+          <!-- Active Quark Strands per Layer -->
+          <div class="strand-pills" id="strandPills">
+            <div class="strand-pill is-down" id="pillPhaseB">
+              <div class="strand-pill-layer">Phase B · L<sub>c</sub>=1</div>
+              <div class="strand-pill-name" id="pillBName">d (Down)</div>
+              <div class="strand-pill-val" id="pillBVal">4.67 MeV · &minus;1/3e</div>
+            </div>
+            <div class="strand-pill is-up" id="pillPhaseC">
+              <div class="strand-pill-layer">Phase C · L<sub>c</sub>=2</div>
+              <div class="strand-pill-name" id="pillCName">u<sub>1</sub> (Up)</div>
+              <div class="strand-pill-val" id="pillCVal">2.16 MeV · +2/3e</div>
+            </div>
+            <div class="strand-pill is-up" id="pillPhaseD">
+              <div class="strand-pill-layer">Phase D · L<sub>c</sub>=3</div>
+              <div class="strand-pill-name" id="pillDName">u<sub>2</sub> (Up)</div>
+              <div class="strand-pill-val" id="pillDVal">2.16 MeV · +2/3e</div>
+            </div>
+          </div>
+
+          <!-- Detailed Equation Breakdown -->
+          <table class="ledger-table" aria-label="Hadronic mass synthesis arithmetic breakdown">
+            <tbody>
+              <tr id="rowBareSeeds">
+                <td class="ledger-label">
+                  Bare Constituent Seed Sum (&Sigma;&Omega;<sub>B</sub>)
+                  <span class="ledger-sub" id="subBareSeeds">2.16 + 2.16 + 4.67 MeV (active L<sub>c</sub> = 3)</span>
+                </td>
+                <td class="ledger-val" id="valBareSeeds">8.99 MeV</td>
+              </tr>
+              <tr id="rowBulkDrag">
+                <td class="ledger-label">
+                  3D Bulk Cavitation Drag (U<sub>drag</sub>)
+                  <span class="ledger-sub" id="subBulkDrag">3 &times; (&mu;<sub>0</sub> / &alpha;) = 3 &times; 296.00 MeV</span>
+                </td>
+                <td class="ledger-val" id="valBulkDrag">888.00 MeV</td>
+              </tr>
+              <tr id="rowSelfEnergy">
+                <td class="ledger-label">
+                  <span id="labelSelfEnergy">Phase D Coulomb Self-Energy (E<sub>C</sub>)</span>
+                  <span class="ledger-sub" id="subSelfEnergy">Internal electrostatic enthalpy inside &xi;</span>
+                </td>
+                <td class="ledger-val" id="valSelfEnergy">1.56 MeV</td>
+              </tr>
+              <tr id="rowUnscaled" class="ledger-row-highlight">
+                <td class="ledger-label">
+                  Unscaled Core Enthalpy Sum (H<sub>unscaled</sub>)
+                  <span class="ledger-sub" id="subUnscaled">&Sigma;&Omega;<sub>B</sub> + U<sub>drag</sub> + E<sub>C</sub></span>
+                </td>
+                <td class="ledger-val" id="valUnscaled">898.55 MeV</td>
+              </tr>
+              <tr id="rowMasterLock">
+                <td class="ledger-label">
+                  Master-Lock Scaling Factor (M)
+                  <span class="ledger-sub">(4/3)<sup>1/3</sup>[1 &minus; f(&theta;<sub>C</sub>)][1 + 3g(n)]</span>
+                </td>
+                <td class="ledger-val">&times; 1.0442</td>
+              </tr>
+              <tr id="rowFinalMass" class="ledger-row-final">
+                <td class="ledger-label">
+                  <span id="labelFinalMass">Synthesised Proton Rest Mass (M<sub>p</sub>)</span>
+                  <span class="ledger-sub" id="subFinalMass">H<sub>unscaled</sub> &times; 1.0442 (0.00% residual error)</span>
+                </td>
+                <td class="ledger-val" id="valFinalMass">938.27 MeV</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="splitting-callout">
+            <span>Beta-Decay Mass Splitting (&Delta;M = M<sub>n</sub> &minus; M<sub>p</sub>)</span>
+            <span class="splitting-delta">+1.293 MeV (+0.268% core strain)</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Supporting Educational Breakdown for First-Time Readers -->
+    <section class="narrative-section" aria-label="Mechanism Explanations">
+      <div class="card-grid">
+        <article class="layer-card">
+          <p class="coord-label">01 · Phase B &rarr; C &rarr; D Accumulation</p>
+          <h3 class="layer-card-title">How 1&ndash;2&ndash;3 Layer Anchoring Builds Mass</h3>
+          <p>
+            In the 3rd-person Timeless Sea (TSC), particle worldlines are stationary 3D vortex filaments. A baryon does not sit inside a single layer: it plunges across three causal regimes. Phase&nbsp;B anchors the initial Down quark locus (4.67&nbsp;MeV), Phase&nbsp;C adds the Up buffer strand (2.16&nbsp;MeV), and Phase&nbsp;D locks the 3rd locus to enclose a 3D bulk cavity (V<sub>core</sub>&nbsp;=&nbsp;2.4916&nbsp;fm<sup>3</sup>) against continuum pressure P<sub>0</sub>&nbsp;=&nbsp;6.022&nbsp;&times;&nbsp;10<sup>34</sup>&nbsp;Pa.
+          </p>
+        </article>
+
+        <article class="layer-card">
+          <p class="coord-label">02 · Lepton Immunity Contrast</p>
+          <h3 class="layer-card-title">Why Electrons Weigh Only 0.511 MeV</h3>
+          <p>
+            Although an electron carries the same magnitude of electric charge (|q|&nbsp;=&nbsp;1e) as a proton, it is a Class&nbsp;2 shallow surface crease (L<sub>c</sub>&nbsp;=&nbsp;1) confined to the Phase&nbsp;D measurement plane. Because its 3D bulk displacement vanishes (V<sub>bulk</sub>&nbsp;=&nbsp;0), it incurs zero 3D cavitation drag (U<sub>bulk</sub>&nbsp;=&nbsp;0.00&nbsp;MeV), retaining only shallow surface shear: M<sub>e</sub>&nbsp;=&nbsp;0.4895&nbsp;&times;&nbsp;1.0442&nbsp;=&nbsp;0.511&nbsp;MeV (M<sub>p</sub>/M<sub>e</sub>&nbsp;=&nbsp;1836.15).
+          </p>
+        </article>
+
+        <article class="layer-card">
+          <p class="coord-label">03 · Vector Charge Projection</p>
+          <h3 class="layer-card-title">Emergent Fractional Charge on &Sigma;</h3>
+          <p>
+            Background worldlines carry zero intrinsic charge in Phase&nbsp;A. Electric charge emerges only when the 4D timeline hypersurface&nbsp;&Sigma; slices an inclined vortex locus according to q&nbsp;=&nbsp;e&thinsp;sin&thinsp;&theta;. An Up tilt of &theta;<sub>u</sub>&nbsp;=&nbsp;+41.81&deg; projects +2/3e, whereas a Down tilt of &theta;<sub>d</sub>&nbsp;=&nbsp;&minus;19.47&deg; projects &minus;1/3e—summing cleanly to +1e (uud) or 0e (udd).
+          </p>
+        </article>
+      </div>
+
+      <!-- Dual-Path Convergence & Master-Lock Derivation -->
+      <div class="two-col-detail">
+        <article class="panel">
+          <p class="coord-label">First-Principles Geometry</p>
+          <h3 class="section-title">The Master-Lock Identity (M = 1.0442)</h3>
+          <p style="color: var(--on-surface-variant); margin: var(--space-sm) 0 var(--space-md) 0;">
+            Rather than an empirical fit, <em>M</em> combines three dimensionless continuum factors governing sphere packing, interface pressure loss, and 24-octant stacking stiffness across Phases B, C, and D:
+          </p>
+          <div class="formula-well">
+            M &equiv; (4/3)<sup>1/3</sup> &times; [1 &minus; f(&theta;<sub>C</sub>)] &times; [1 + 3g(n)]<br>
+            &nbsp;&nbsp;= <span class="formula-sky">1.100642</span> (FCC packing) &times; <span class="formula-accent">0.94360</span> (5.64% pressure loss) &times; <span class="formula-mint">1.00550</span> (octant stiffness)<br>
+            &nbsp;&nbsp;= <span class="formula-accent">1.0442</span>
+          </div>
+          <ul class="comparison-list" style="margin-top: var(--space-md);">
+            <li><span>Threshold shadow angle (&theta;<sub>C</sub>)</span><span class="mono-val">2.69&deg; (0.04695 rad)</span></li>
+            <li><span>Proper-time density exponent (n)</span><span class="mono-val">0.044 (&tau;<sub>q</sub> = 1 + n/8)</span></li>
+            <li><span>Compton healing regulariser (&xi;)</span><span class="mono-val">0.2103 fm (&hbar; / M<sub>p</sub>c)</span></li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <p class="coord-label">Thermodynamic Cross-Check (0.02% Agreement)</p>
+          <h3 class="section-title">Dual-Path Drag &amp; Beta-Decay Splitting</h3>
+          <p style="color: var(--on-surface-variant); margin: var(--space-sm) 0 var(--space-md) 0;">
+            Two independent physical derivations converge on 888.00&nbsp;MeV for 3D hadronic drag. Swapping u &rarr; d (+2.51&nbsp;MeV) induces a +0.268% volume strain that relaxes circulation drag by &minus;1.10&nbsp;MeV:
+          </p>
+          <ul class="comparison-list">
+            <li><span>Path A · Microscopic acoustic impedance (3 &times; &mu;<sub>0</sub>/&alpha;)</span><span class="mono-val">887.99 MeV</span></li>
+            <li><span>Path B · Macroscopic cavity enthalpy (P<sub>0</sub>V<sub>core</sub>/M &minus; &Sigma;&Omega;<sub>B</sub>)</span><span class="mono-val">887.82 MeV</span></li>
+            <li><span>Neutron volume strain (&Delta;V/V<sub>core</sub> = 2.51 / 936.45)</span><span class="mono-val">+0.268%</span></li>
+            <li><span>Hydrodynamic drag relief (U<sub>drag</sub> &prop; V<sup>&minus;0.463</sup>)</span><span class="mono-val">&minus;1.10 MeV (&rarr; 886.90)</span></li>
+            <li><span>Resulting n &minus; p splitting (&Delta;M = M<sub>n</sub> &minus; M<sub>p</sub>)</span><span class="mono-val formula-mint">+1.293 MeV</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <footer class="sources-footer">
+      <p class="coord-label">Sources &amp; Theoretical Grounding</p>
+      <p>
+        Grounded in the Substrate Framework (v11.0) by Hollis Roberts &amp; the Temporal Decoupling Research Group: <em>Paper 1: Substrate Mechanics &amp; Continuum Ontology</em>, <em>Sub-Paper A: Quantum Hydrodynamics of Hadronic Mass Synthesis &amp; Lepton Immunity</em>, <em>Sub-Paper C: Topological Flow-Tubes, Neutrino Glitch Mechanics, &amp; L2 Space Protocols</em>, and the <code>substrate_verification.py</code> first-principles verification ledger, cross-checked against CODATA 2022 rest-mass benchmarks.
+      </p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script is:inline>
+    (function () {
+      'use strict';
+
+      // Canonical physical configurations grounded in Sub-Paper A & substrate_verification.py
+      var HADRON_DATA = {
+        proton: {
+          key: 'proton',
+          label: `Proton (uud)`,
+          shortTag: `uud`,
+          quarks: [
+            { layer: `Phase B`, lc: 1, symbol: `d`, name: `Down`, massMeV: 4.67, charge: -1 / 3, chargeLabel: `-1/3e`, angleDeg: -19.47, flavor: `down` },
+            { layer: `Phase C`, lc: 2, symbol: `u1`, displaySymbol: `u\u2081`, name: `Up`, massMeV: 2.16, charge: 2 / 3, chargeLabel: `+2/3e`, angleDeg: 41.81, flavor: `up` },
+            { layer: `Phase D`, lc: 3, symbol: `u2`, displaySymbol: `u\u2082`, name: `Up`, massMeV: 2.16, charge: 2 / 3, chargeLabel: `+2/3e`, angleDeg: 41.81, flavor: `up` }
+          ],
+          bareSeedsFull: 8.99,
+          bareFormula: `2.16 + 2.16 + 4.67 MeV`,
+          bulkDragMeV: 888.00,
+          bulkDragSub: `3 \u00d7 (\u03bc\u2080 / \u03b1) = 3 \u00d7 296.00 MeV`,
+          selfEnergyLabel: `Phase D Coulomb Self-Energy (E_C)`,
+          selfEnergySub: `Internal electrostatic enthalpy inside \u03be = 0.2103 fm`,
+          selfEnergyMeV: 1.56,
+          unscaledSumMeV: 898.55,
+          unscaledSub: `\u03a3\u03a9_B + U_drag + E_C`,
+          finalMassMeV: 938.27,
+          codataRef: `CODATA 938.272 MeV`,
+          netChargeLabel: `+1e (+1.000e)`,
+          coreStrainNote: `Baseline 3D cavitation core (R_core = 0.841 fm, V_core = 2.4916 fm\u00b3)`
+        },
+        neutron: {
+          key: 'neutron',
+          label: `Neutron (udd)`,
+          shortTag: `udd`,
+          quarks: [
+            { layer: `Phase B`, lc: 1, symbol: `d1`, displaySymbol: `d\u2081`, name: `Down`, massMeV: 4.67, charge: -1 / 3, chargeLabel: `-1/3e`, angleDeg: -19.47, flavor: `down` },
+            { layer: `Phase C`, lc: 2, symbol: `u`, displaySymbol: `u`, name: `Up`, massMeV: 2.16, charge: 2 / 3, chargeLabel: `+2/3e`, angleDeg: 41.81, flavor: `up` },
+            { layer: `Phase D`, lc: 3, symbol: `d2`, displaySymbol: `d\u2082`, name: `Down`, massMeV: 4.67, charge: -1 / 3, chargeLabel: `-1/3e`, angleDeg: -19.47, flavor: `down` }
+          ],
+          bareSeedsFull: 11.50,
+          bareFormula: `2.16 + 4.67 + 4.67 MeV (+2.51 MeV vs uud)`,
+          bulkDragMeV: 886.90,
+          bulkDragSub: `888.00 \u2212 1.10 MeV relaxation (+0.268% volume strain)`,
+          selfEnergyLabel: `Phase D Internal Self-Energy (E_self)`,
+          selfEnergySub: `Neutral bound-state core enthalpy distribution`,
+          selfEnergyMeV: 1.40,
+          unscaledSumMeV: 899.80,
+          unscaledSub: `\u03a3\u03a9_B + U_relaxed + E_self`,
+          finalMassMeV: 939.56,
+          codataRef: `CODATA 939.565 MeV`,
+          netChargeLabel: `0e (0.000e)`,
+          coreStrainNote: `+0.268% volume strain relaxes drag by \u22121.10 MeV`
+        }
+      };
+
+      var MASTER_LOCK_M = 1.0442;
+      var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      var appState = {
+        hadron: 'proton',
+        step: 3,
+        showChargeOverlay: true,
+        isPlaying: !prefersReducedMotion
+      };
+
+      var animPhase = 0;
+      var animFrameId = null;
+      var lastTimestamp = 0;
+      var canvasTheme = null;
+
+      function readThemeTokens() {
+        var cs = getComputedStyle(document.documentElement);
+        function tok(name, fallback) {
+          var v = cs.getPropertyValue(name);
+          return v ? v.trim() : fallback;
+        }
+        return {
+          bg: tok('--background', '#0a101d'),
+          surfaceLow: tok('--surface-container-low', '#0e1626'),
+          surface: tok('--surface-container', '#111b2e'),
+          surfaceHigh: tok('--surface-container-high', '#17243c'),
+          onSurface: tok('--on-surface', '#f2ece1'),
+          onSurfaceVariant: tok('--on-surface-variant', '#9ba8bf'),
+          outline: tok('--outline', '#384d73'),
+          outlineVariant: tok('--outline-variant', '#21304d'),
+          primary: tok('--primary', '#dfaa5b'),
+          tertiary: tok('--tertiary', '#7cc4e8'),
+          positive: tok('--positive', '#52d19c'),
+          warning: tok('--warning', '#e07a5f'),
+          quarkUp: tok('--quark-up', '#5fd0f5'),
+          quarkUpTint: tok('--quark-up-tint', 'rgba(95, 208, 245, 0.14)'),
+          quarkDown: tok('--quark-down', '#f0b14b'),
+          quarkDownTint: tok('--quark-down-tint', 'rgba(240, 177, 75, 0.14)'),
+          phaseB: tok('--phase-b-bg', 'rgba(10, 16, 29, 0.95)'),
+          phaseC: tok('--phase-c-bg', 'rgba(15, 24, 42, 0.92)'),
+          phaseD: tok('--phase-d-bg', 'rgba(21, 34, 58, 0.94)'),
+          glowNeutron: tok('--canvas-glow-neutron', 'rgba(82, 209, 156, 0.16)'),
+          glowProton: tok('--canvas-glow-proton', 'rgba(124, 196, 232, 0.15)'),
+          glowEdge: tok('--canvas-glow-edge', 'rgba(10, 16, 29, 0)'),
+          sheath: tok('--canvas-sheath', 'rgba(124, 196, 232, 0.05)'),
+          overlayBg: tok('--canvas-overlay-bg', 'rgba(14, 22, 38, 0.92)'),
+          fontLabel: tok('--font-label', 'monospace'),
+          fontHeadline: tok('--font-headline', 'serif')
+        };
+      }
+
+      function persistState() {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          window.notebookAppApi.setAppState({
+            hadron: appState.hadron,
+            step: appState.step,
+            showChargeOverlay: appState.showChargeOverlay,
+            isPlaying: appState.isPlaying
+          }).catch(function () {});
+        }
+      }
+
+      function formatSignedCharge(q) {
+        if (Math.abs(q) < 0.001) return `0e (0.000e)`;
+        var sign = q > 0 ? `+` : `\u2212`;
+        var absQ = Math.abs(q);
+        var frac = ``;
+        if (Math.abs(absQ - 1 / 3) < 0.01) frac = `1/3e`;
+        else if (Math.abs(absQ - 2 / 3) < 0.01) frac = `2/3e`;
+        else if (Math.abs(absQ - 1) < 0.01) frac = `1e`;
+        else frac = absQ.toFixed(2) + `e`;
+        return `${sign}${frac} (${sign}${absQ.toFixed(3)}e)`;
+      }
+
+      function updateUI() {
+        var data = HADRON_DATA[appState.hadron] || HADRON_DATA.proton;
+        var step = appState.step;
+
+        // Toggle pressed states
+        var btnProton = document.getElementById('btnProton');
+        var btnNeutron = document.getElementById('btnNeutron');
+        if (btnProton) btnProton.setAttribute('aria-pressed', String(appState.hadron === 'proton'));
+        if (btnNeutron) btnNeutron.setAttribute('aria-pressed', String(appState.hadron === 'neutron'));
+
+        var btnCharge = document.getElementById('btnChargeOverlay');
+        if (btnCharge) btnCharge.setAttribute('aria-pressed', String(appState.showChargeOverlay));
+
+        var btnPlay = document.getElementById('btnPlayPause');
+        var playLabel = document.getElementById('playPauseLabel');
+        if (btnPlay) btnPlay.setAttribute('aria-pressed', String(appState.isPlaying));
+        if (playLabel) playLabel.textContent = appState.isPlaying ? `Pause Flow` : `Resume Flow`;
+
+        for (var s = 1; s <= 3; s++) {
+          var sBtn = document.getElementById('btnStep' + s);
+          if (sBtn) sBtn.setAttribute('aria-pressed', String(step === s));
+        }
+
+        var step3Meta = document.getElementById('step3Meta');
+        if (step3Meta) {
+          step3Meta.textContent = `3 braided (${data.shortTag})`;
+        }
+
+        // Compute active cumulative quantities for the selected step
+        var activeQuarks = data.quarks.slice(0, step);
+        var activeBareSum = activeQuarks.reduce(function (acc, q) { return acc + q.massMeV; }, 0);
+        var activeCharge = activeQuarks.reduce(function (acc, q) { return acc + q.charge; }, 0);
+
+        // Strand pills
+        var pillIds = ['pillPhaseB', 'pillPhaseC', 'pillPhaseD'];
+        var nameIds = ['pillBName', 'pillCName', 'pillDName'];
+        var valIds = ['pillBVal', 'pillCVal', 'pillDVal'];
+
+        for (var i = 0; i < 3; i++) {
+          var q = data.quarks[i];
+          var pillEl = document.getElementById(pillIds[i]);
+          var nameEl = document.getElementById(nameIds[i]);
+          var valEl = document.getElementById(valIds[i]);
+          if (pillEl) {
+            pillEl.classList.remove('is-up', 'is-down', 'is-dimmed');
+            pillEl.classList.add(q.flavor === 'up' ? 'is-up' : 'is-down');
+            if (i + 1 > step) pillEl.classList.add('is-dimmed');
+          }
+          if (nameEl) {
+            var sym = q.displaySymbol || q.symbol;
+            nameEl.textContent = `${sym} (${q.name})`;
+          }
+          if (valEl) {
+            valEl.textContent = `${q.massMeV.toFixed(2)} MeV \u00b7 ${q.chargeLabel}`;
+          }
+        }
+
+        // Caption Box
+        var capHead = document.getElementById('captionHeading');
+        var capBody = document.getElementById('captionBody');
+        if (capHead && capBody) {
+          if (step === 1) {
+            capHead.innerHTML = `Step 1 &middot; Phase B Pristine Void (L<sub>c</sub> = 1)`;
+            capBody.innerHTML = `In the low-density Phase B void (&Gamma; &rarr; 0), a single helical Down quark locus (${data.quarks[0].displaySymbol || data.quarks[0].symbol} = 4.67 MeV, &theta;<sub>d</sub> = &minus;19.47&deg;) initiates the flow-tube anchor. At L<sub>c</sub> = 1, the strand has not yet enclosed a 3D bulk cavity, carrying only its 4.67 MeV seed and &minus;1/3e projection.`;
+          } else if (step === 2) {
+            capHead.innerHTML = `Step 2 &middot; Phase C Threshold Buffer (L<sub>c</sub> = 2)`;
+            capBody.innerHTML = `Crossing into the intermediate Phase C shear buffer, a 1st Up quark locus (u = 2.16 MeV, &theta;<sub>u</sub> = +41.81&deg;) joins the flow-tube, forming a counter-balanced 2-strand helix. Cumulative bare seeds reach 6.83 MeV and net charge shifts to +1/3e, preparing 3D closure.`;
+          } else {
+            capHead.innerHTML = `Step 3 &middot; Phase D Local Time Core (L<sub>c</sub> = 3 Complete Anchor)`;
+            if (appState.hadron === 'proton') {
+              capBody.innerHTML = `Within the dense Phase D well (&Gamma; &rarr; 1), a 2nd Up quark (u<sub>2</sub> = 2.16 MeV) completes the 3-strand braided anchor (uud). The closed 3-locus core displaces V<sub>core</sub> = 2.4916 fm<sup>3</sup> against P<sub>0</sub> = 6.022 &times; 10<sup>34</sup> Pa, generating 888.00 MeV bulk drag and scaling via M = 1.0442 to M<sub>p</sub> = 938.27 MeV (+1e).`;
+            } else {
+              capBody.innerHTML = `Within Phase D, a 2nd Down quark (d<sub>2</sub> = 4.67 MeV) completes the 3-strand braided anchor (udd). The +2.51 MeV quark mass substitution induces a +0.268% core volume strain, relaxing bulk drag by &minus;1.10 MeV to 886.90 MeV and scaling via M = 1.0442 to M<sub>n</sub> = 939.56 MeV (0e).`;
+            }
+          }
+        }
+
+        // Hero Card & Arithmetic Ledger
+        var heroLabel = document.getElementById('heroLabel');
+        var heroMassValue = document.getElementById('heroMassValue');
+        var heroMatchBadge = document.getElementById('heroMatchBadge');
+        var heroChargeBadge = document.getElementById('heroChargeBadge');
+        var heroDepthBadge = document.getElementById('heroDepthBadge');
+        var heroDragBadge = document.getElementById('heroDragBadge');
+
+        if (heroLabel) heroLabel.textContent = `SYNTHESISED BOUND REST MASS \u00b7 ${data.label.toUpperCase()}`;
+        if (heroChargeBadge) heroChargeBadge.textContent = `Net Charge: ${step === 3 ? data.netChargeLabel : formatSignedCharge(activeCharge)}`;
+        if (heroDepthBadge) heroDepthBadge.textContent = `Causal Depth: L_c = ${step} (${step} strand${step > 1 ? 's' : ''})`;
+
+        if (step < 3) {
+          var partialImpedance = step * 296.00;
+          if (heroMassValue) {
+            heroMassValue.innerHTML = `${activeBareSum.toFixed(2)} <span class="hero-mass-unit">MeV (Seeds)</span>`;
+          }
+          if (heroMatchBadge) {
+            heroMatchBadge.textContent = `Full M_${appState.hadron === 'proton' ? 'p' : 'n'} = ${data.finalMassMeV.toFixed(2)} MeV at L_c = 3`;
+          }
+          if (heroDragBadge) {
+            heroDragBadge.textContent = `Locus Scale: ${partialImpedance.toFixed(2)} MeV (${step}\u00d7296)`;
+          }
+        } else {
+          if (heroMassValue) {
+            heroMassValue.innerHTML = `${data.finalMassMeV.toFixed(2)} <span class="hero-mass-unit">MeV</span>`;
+          }
+          if (heroMatchBadge) heroMatchBadge.textContent = data.codataRef;
+          if (heroDragBadge) heroDragBadge.textContent = `Cavitation Drag: ${data.bulkDragMeV.toFixed(2)} MeV`;
+        }
+
+        // Update Ledger Table (shows active step seed sum when < 3, while dimming L_c=3 cavity terms until Step 3 or showing full values clearly)
+        var subBare = document.getElementById('subBareSeeds');
+        var valBare = document.getElementById('valBareSeeds');
+        var subDrag = document.getElementById('subBulkDrag');
+        var valDrag = document.getElementById('valBulkDrag');
+        var lblSelf = document.getElementById('labelSelfEnergy');
+        var subSelf = document.getElementById('subSelfEnergy');
+        var valSelf = document.getElementById('valSelfEnergy');
+        var subUnscaled = document.getElementById('subUnscaled');
+        var valUnscaled = document.getElementById('valUnscaled');
+        var lblFinal = document.getElementById('labelFinalMass');
+        var subFinal = document.getElementById('subFinalMass');
+        var valFinal = document.getElementById('valFinalMass');
+
+        var rowBulk = document.getElementById('rowBulkDrag');
+        var rowSelf = document.getElementById('rowSelfEnergy');
+        var rowUnscaled = document.getElementById('rowUnscaled');
+        var rowMaster = document.getElementById('rowMasterLock');
+        var rowFinal = document.getElementById('rowFinalMass');
+
+        if (step < 3) {
+          var activeParts = activeQuarks.map(function (q) { return q.massMeV.toFixed(2); }).join(` + `);
+          if (subBare) subBare.textContent = `${activeParts} MeV (active L_c = ${step} of 3)`;
+          if (valBare) valBare.textContent = `${activeBareSum.toFixed(2)} MeV`;
+          if (subDrag) subDrag.textContent = `Awaits L_c = 3 core closure (full: ${data.bulkDragMeV.toFixed(2)} MeV)`;
+          if (valDrag) valDrag.textContent = `(${data.bulkDragMeV.toFixed(2)} MeV)`;
+          if (lblSelf) lblSelf.textContent = data.selfEnergyLabel;
+          if (subSelf) subSelf.textContent = `Applied at Phase D core lock (Step 3)`;
+          if (valSelf) valSelf.textContent = `(${data.selfEnergyMeV.toFixed(2)} MeV)`;
+          if (subUnscaled) subUnscaled.textContent = `Full L_c = 3 bound sum: ${data.unscaledSumMeV.toFixed(2)} MeV`;
+          if (valUnscaled) valUnscaled.textContent = `${activeBareSum.toFixed(2)} MeV*`;
+          if (lblFinal) lblFinal.textContent = `Target ${appState.hadron === 'proton' ? 'Proton' : 'Neutron'} Mass at Step 3`;
+          if (subFinal) subFinal.textContent = `${data.unscaledSumMeV.toFixed(2)} \u00d7 ${MASTER_LOCK_M.toFixed(4)} upon Phase D closure`;
+          if (valFinal) valFinal.textContent = `${data.finalMassMeV.toFixed(2)} MeV`;
+
+          if (rowBulk) rowBulk.classList.add('ledger-row-muted');
+          if (rowSelf) rowSelf.classList.add('ledger-row-muted');
+          if (rowMaster) rowMaster.classList.add('ledger-row-muted');
+          if (rowUnscaled) rowUnscaled.classList.add('ledger-row-muted');
+          if (rowFinal) rowFinal.classList.add('ledger-row-muted');
+        } else {
+          if (subBare) subBare.textContent = data.bareFormula;
+          if (valBare) valBare.textContent = `${data.bareSeedsFull.toFixed(2)} MeV`;
+          if (subDrag) subDrag.textContent = data.bulkDragSub;
+          if (valDrag) valDrag.textContent = `${data.bulkDragMeV.toFixed(2)} MeV`;
+          if (lblSelf) lblSelf.textContent = data.selfEnergyLabel;
+          if (subSelf) subSelf.textContent = data.selfEnergySub;
+          if (valSelf) valSelf.textContent = `${data.selfEnergyMeV.toFixed(2)} MeV`;
+          if (subUnscaled) subUnscaled.textContent = data.unscaledSub;
+          if (valUnscaled) valUnscaled.textContent = `${data.unscaledSumMeV.toFixed(2)} MeV`;
+          if (lblFinal) lblFinal.textContent = `Synthesised ${appState.hadron === 'proton' ? 'Proton' : 'Neutron'} Rest Mass (M_${appState.hadron === 'proton' ? 'p' : 'n'})`;
+          if (subFinal) subFinal.textContent = `${data.unscaledSumMeV.toFixed(2)} \u00d7 1.0442 (${data.codataRef})`;
+          if (valFinal) valFinal.textContent = `${data.finalMassMeV.toFixed(2)} MeV`;
+
+          if (rowBulk) rowBulk.classList.remove('ledger-row-muted');
+          if (rowSelf) rowSelf.classList.remove('ledger-row-muted');
+          if (rowMaster) rowMaster.classList.remove('ledger-row-muted');
+          if (rowUnscaled) rowUnscaled.classList.remove('ledger-row-muted');
+          if (rowFinal) rowFinal.classList.remove('ledger-row-muted');
+        }
+      }
+
+      // Hoisted interaction handlers
+      function selectHadron(type) {
+        if (type !== 'proton' && type !== 'neutron') return;
+        appState.hadron = type;
+        updateUI();
+        drawScene();
+        persistState();
+      }
+      window.selectHadron = selectHadron;
+
+      function selectStep(stepNum) {
+        var n = parseInt(stepNum, 10);
+        if (n < 1 || n > 3) return;
+        appState.step = n;
+        updateUI();
+        drawScene();
+        persistState();
+      }
+      window.selectStep = selectStep;
+
+      function toggleChargeOverlay() {
+        appState.showChargeOverlay = !appState.showChargeOverlay;
+        updateUI();
+        drawScene();
+        persistState();
+      }
+      window.toggleChargeOverlay = toggleChargeOverlay;
+
+      function toggleAnimation() {
+        appState.isPlaying = !appState.isPlaying;
+        updateUI();
+        persistState();
+        if (appState.isPlaying && !animFrameId) {
+          lastTimestamp = 0;
+          animFrameId = requestAnimationFrame(animationLoop);
+        }
+      }
+      window.toggleAnimation = toggleAnimation;
+
+      // Canvas geometry & drawing
+      function getCanvasGeometry(w, h) {
+        var topPad = 14;
+        var bottomPad = 14;
+        var usableH = h - topPad - bottomPad;
+        var layerH = usableH / 3;
+        var isNarrow = w < 520;
+        var panelW = appState.showChargeOverlay
+          ? (isNarrow ? Math.min(186, w * 0.46) : Math.min(224, Math.max(196, w * 0.34)))
+          : 0;
+        var stageRight = appState.showChargeOverlay ? (w - panelW - 22) : (w - 18);
+        var xStart = appState.showChargeOverlay
+          ? (isNarrow ? Math.max(66, stageRight * 0.34) : stageRight * 0.41)
+          : w * 0.43;
+        var xEnd = appState.showChargeOverlay
+          ? (isNarrow ? Math.max(xStart + 36, stageRight * 0.62) : stageRight * 0.61)
+          : w * 0.59;
+        return {
+          w: w,
+          h: h,
+          topPad: topPad,
+          bottomPad: bottomPad,
+          layerH: layerH,
+          isNarrow: isNarrow,
+          panelW: panelW,
+          stageRight: stageRight,
+          yB0: topPad,
+          yB1: topPad + layerH,
+          yC1: topPad + layerH * 2,
+          yD1: topPad + layerH * 3,
+          xStart: xStart,
+          xEnd: xEnd
+        };
+      }
+
+      function drawRoundedRect(ctx, x, y, width, height, radius) {
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.lineTo(x + width - radius, y);
+        ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+        ctx.lineTo(x + width, y + height - radius);
+        ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+        ctx.lineTo(x + radius, y + height);
+        ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+        ctx.lineTo(x, y + radius);
+        ctx.quadraticCurveTo(x, y, x + radius, y);
+        ctx.closePath();
+      }
+
+      function drawScene() {
+        var canvas = document.getElementById('flowTubeCanvas');
+        if (!canvas) return;
+        var ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        if (!canvasTheme) canvasTheme = readThemeTokens();
+        var T = canvasTheme;
+
+        var rect = canvas.getBoundingClientRect();
+        var w = rect.width || 640;
+        var h = rect.height || 540;
+        var g = getCanvasGeometry(w, h);
+        var data = HADRON_DATA[appState.hadron] || HADRON_DATA.proton;
+        var activeStep = appState.step;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // 1. Draw 3 horizontal Causal Layer Bands
+        var layers = [
+          {
+            idx: 1,
+            yTop: g.yB0,
+            yBot: g.yB1,
+            bg: T.phaseB,
+            title: `PHASE B \u00b7 PRISTINE VOID`,
+            meta: `L_c = 1 \u00b7 \u0393 \u2192 0`
+          },
+          {
+            idx: 2,
+            yTop: g.yB1,
+            yBot: g.yC1,
+            bg: T.phaseC,
+            title: `PHASE C \u00b7 THRESHOLD BUFFER`,
+            meta: `L_c = 2 \u00b7 Shear Envelope`
+          },
+          {
+            idx: 3,
+            yTop: g.yC1,
+            yBot: g.yD1,
+            bg: T.phaseD,
+            title: `PHASE D \u00b7 LOCAL TIME CORE`,
+            meta: `L_c = 3 \u00b7 \u0393 \u2192 1`
+          }
+        ];
+
+        for (var l = 0; l < layers.length; l++) {
+          var lay = layers[l];
+          var isActiveLayer = lay.idx <= activeStep;
+          var isCurrentFocus = lay.idx === activeStep;
+
+          ctx.save();
+          ctx.fillStyle = lay.bg;
+          ctx.fillRect(0, lay.yTop, w, g.layerH);
+
+          // Subtle focus border on left edge of active step
+          if (isCurrentFocus) {
+            ctx.fillStyle = T.primary;
+            ctx.fillRect(0, lay.yTop + 4, 3, g.layerH - 8);
+          }
+
+          // Horizontal boundary line
+          if (l > 0) {
+            ctx.strokeStyle = isActiveLayer ? T.outline : T.outlineVariant;
+            ctx.lineWidth = 1;
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath();
+            ctx.moveTo(0, lay.yTop);
+            ctx.lineTo(w, lay.yTop);
+            ctx.stroke();
+            ctx.setLineDash([]);
+          }
+
+          // Layer Labels (left rail)
+          ctx.globalAlpha = isActiveLayer ? 1.0 : 0.38;
+          ctx.fillStyle = isCurrentFocus ? T.primary : T.tertiary;
+          ctx.font = `600 11px ${T.fontLabel}`;
+          ctx.textAlign = 'left';
+          ctx.fillText(lay.title, 16, lay.yTop + 24);
+
+          ctx.fillStyle = T.onSurfaceVariant;
+          ctx.font = `400 11px ${T.fontLabel}`;
+          ctx.fillText(lay.meta, 16, lay.yTop + 41);
+
+          ctx.restore();
+        }
+
+        // Sweeping Timeline Hypersurface (Sigma) plane in Phase D
+        var ySigma = g.yC1 + g.layerH * 0.72;
+        ctx.save();
+        ctx.globalAlpha = activeStep === 3 ? 0.9 : 0.25;
+        ctx.strokeStyle = T.tertiary;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(14, ySigma);
+        ctx.lineTo(g.stageRight, ySigma);
+        ctx.stroke();
+
+        ctx.fillStyle = T.tertiary;
+        ctx.font = `500 10px ${T.fontLabel}`;
+        ctx.textAlign = 'left';
+        ctx.fillText(g.isNarrow ? `\u03a3 HYPERSURFACE` : `\u03a3 TIMELINE HYPERSURFACE (c = \u221a(P\u2080/\u03c1\u2080))`, 16, ySigma - 7);
+        ctx.restore();
+
+        // 2. Tilted Straight Flow-Tube Spine Geometry
+        var dx = g.xEnd - g.xStart;
+        var dy = (g.yD1 - 12) - (g.yB0 + 12);
+        var len = Math.sqrt(dx * dx + dy * dy);
+        var ux = dx / len;
+        var uy = dy / len;
+        // Perpendicular unit vector
+        var nx = -uy;
+        var ny = ux;
+
+        function spinePoint(t) {
+          return {
+            x: g.xStart + dx * t,
+            y: (g.yB0 + 12) + dy * t
+          };
+        }
+
+        // 3D Cavitation Core Envelope in Phase D (when Step 3 active)
+        var coreCenter = spinePoint(0.84);
+        if (activeStep === 3) {
+          ctx.save();
+          var baseCoreR = Math.min(54, g.layerH * 0.36);
+          var isNeutron = appState.hadron === 'neutron';
+          var coreR = isNeutron ? baseCoreR * 1.09 : baseCoreR;
+
+          // Outer pressure cavity glow
+          var grad = ctx.createRadialGradient(coreCenter.x, coreCenter.y, coreR * 0.2, coreCenter.x, coreCenter.y, coreR * 1.25);
+          grad.addColorStop(0, isNeutron ? T.glowNeutron : T.glowProton);
+          grad.addColorStop(1, T.glowEdge);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(coreCenter.x, coreCenter.y, coreR * 1.25, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Cavity boundary R_core = 0.841 fm
+          ctx.strokeStyle = isNeutron ? T.positive : T.tertiary;
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.arc(coreCenter.x, coreCenter.y, coreR, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Inner Compton healing length ring xi = 0.2103 fm
+          ctx.strokeStyle = T.primary;
+          ctx.lineWidth = 1;
+          ctx.setLineDash([2, 3]);
+          ctx.beginPath();
+          ctx.arc(coreCenter.x, coreCenter.y, coreR * 0.32, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Core annotation placed safely inside stageRight
+          ctx.fillStyle = T.onSurfaceVariant;
+          ctx.font = `500 10px ${T.fontLabel}`;
+          var envText = isNeutron ? `R_core (+0.268% strain)` : `R_core = 0.841 fm`;
+          var fitsRight = (coreCenter.x + coreR + 132) < g.stageRight;
+          if (fitsRight) {
+            ctx.textAlign = 'left';
+            ctx.fillText(envText, coreCenter.x + coreR + 8, coreCenter.y + 4);
+            ctx.fillStyle = T.primary;
+            ctx.fillText(`\u03be = 0.2103 fm`, coreCenter.x + coreR + 8, coreCenter.y + 18);
+          } else {
+            ctx.textAlign = 'right';
+            ctx.fillText(envText, coreCenter.x - coreR - 8, coreCenter.y + 4);
+            ctx.fillStyle = T.primary;
+            ctx.fillText(`\u03be = 0.2103 fm`, coreCenter.x - coreR - 8, coreCenter.y + 18);
+          }
+          ctx.restore();
+        }
+
+        // Translucent cylindrical sheath along flow-tube
+        ctx.save();
+        var tubeHalfW = Math.min(24, w * 0.036);
+        var pTop = spinePoint(0);
+        var pBot = spinePoint(1);
+        ctx.fillStyle = T.sheath;
+        ctx.beginPath();
+        ctx.moveTo(pTop.x - nx * tubeHalfW, pTop.y - ny * tubeHalfW);
+        ctx.lineTo(pBot.x - nx * tubeHalfW, pBot.y - ny * tubeHalfW);
+        ctx.lineTo(pBot.x + nx * tubeHalfW, pBot.y + ny * tubeHalfW);
+        ctx.lineTo(pTop.x + nx * tubeHalfW, pTop.y + ny * tubeHalfW);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        // 3. Build Helical Strand Segments across t in [0, 1]
+        var segments = 210;
+        var turns = 6.2;
+        var strandSpecs = [
+          {
+            idx: 0,
+            startT: 0.0,
+            color: data.quarks[0].flavor === 'up' ? T.quarkUp : T.quarkDown,
+            label: `${data.quarks[0].displaySymbol || data.quarks[0].symbol} = ${data.quarks[0].massMeV.toFixed(2)} MeV`,
+            flavor: data.quarks[0].flavor,
+            minStep: 1
+          },
+          {
+            idx: 1,
+            startT: 0.333,
+            color: data.quarks[1].flavor === 'up' ? T.quarkUp : T.quarkDown,
+            label: `${data.quarks[1].displaySymbol || data.quarks[1].symbol} = ${data.quarks[1].massMeV.toFixed(2)} MeV`,
+            flavor: data.quarks[1].flavor,
+            minStep: 2
+          },
+          {
+            idx: 2,
+            startT: 0.667,
+            color: data.quarks[2].flavor === 'up' ? T.quarkUp : T.quarkDown,
+            label: `${data.quarks[2].displaySymbol || data.quarks[2].symbol} = ${data.quarks[2].massMeV.toFixed(2)} MeV`,
+            flavor: data.quarks[2].flavor,
+            minStep: 3
+          }
+        ];
+
+        function strandPhaseOffset(k, t) {
+          // Smoothly arrange phase offsets so 1 strand in B, 2 opposite strands in C, 3-fold braid in D
+          if (t < 0.333) {
+            return 0;
+          }
+          if (t < 0.667) {
+            var u = Math.min(1, (t - 0.333) / 0.08);
+            if (k === 0) return 0;
+            return Math.PI * u;
+          }
+          var v = Math.min(1, (t - 0.667) / 0.08);
+          if (k === 0) return 0;
+          if (k === 1) return Math.PI * (1 - v) + (2 * Math.PI / 3) * v;
+          return (4 * Math.PI / 3);
+        }
+
+        function strandRadius(k, t) {
+          var baseR = tubeHalfW * 0.92;
+          if (k === 0) {
+            return baseR * Math.min(1, t / 0.06);
+          }
+          if (k === 1) {
+            if (t < 0.333) return 0;
+            return baseR * Math.min(1, (t - 0.333) / 0.07);
+          }
+          if (t < 0.667) return 0;
+          return baseR * Math.min(1, (t - 0.667) / 0.07);
+        }
+
+        function maxTForStep(stepVal) {
+          if (stepVal === 1) return 0.333;
+          if (stepVal === 2) return 0.667;
+          return 1.0;
+        }
+
+        var activeMaxT = maxTForStep(activeStep);
+
+        var backSegs = [];
+        var frontSegs = [];
+
+        for (var k = 0; k < strandSpecs.length; k++) {
+          var sp = strandSpecs[k];
+          for (var sIdx = 0; sIdx < segments; sIdx++) {
+            var t0 = sIdx / segments;
+            var t1 = (sIdx + 1) / segments;
+            if (t1 <= sp.startT) continue;
+
+            var tMid = (t0 + t1) * 0.5;
+            var isWithinStep = tMid <= activeMaxT;
+
+            var r0 = strandRadius(k, t0);
+            var r1 = strandRadius(k, t1);
+            var ph0 = turns * Math.PI * 2 * t0 - animPhase + strandPhaseOffset(k, t0);
+            var ph1 = turns * Math.PI * 2 * t1 - animPhase + strandPhaseOffset(k, t1);
+
+            var c0 = spinePoint(t0);
+            var c1 = spinePoint(t1);
+
+            var x0 = c0.x + nx * Math.cos(ph0) * r0;
+            var y0 = c0.y + ny * Math.cos(ph0) * r0;
+            var x1 = c1.x + nx * Math.cos(ph1) * r1;
+            var y1 = c1.y + ny * Math.cos(ph1) * r1;
+            var zMid = Math.sin((ph0 + ph1) * 0.5);
+
+            var segObj = {
+              x0: x0,
+              y0: y0,
+              x1: x1,
+              y1: y1,
+              z: zMid,
+              color: sp.color,
+              active: isWithinStep
+            };
+
+            if (zMid < 0) backSegs.push(segObj);
+            else frontSegs.push(segObj);
+          }
+        }
+
+        // Draw back-half helix segments
+        for (var b = 0; b < backSegs.length; b++) {
+          var bs = backSegs[b];
+          ctx.save();
+          ctx.globalAlpha = bs.active ? 0.36 : 0.1;
+          ctx.strokeStyle = bs.color;
+          ctx.lineWidth = 2.4;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(bs.x0, bs.y0);
+          ctx.lineTo(bs.x1, bs.y1);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Draw straight tilted flow-tube central vector spine
+        ctx.save();
+        ctx.strokeStyle = T.onSurfaceVariant;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(pTop.x, pTop.y);
+        ctx.lineTo(pBot.x, pBot.y);
+        ctx.stroke();
+
+        // Flow pulses moving along central spine
+        var pulseCount = 5;
+        for (var pc = 0; pc < pulseCount; pc++) {
+          var pt = ((pc / pulseCount) + (animPhase / (Math.PI * 2)) * 0.25) % 1;
+          var pp = spinePoint(pt);
+          ctx.globalAlpha = pt <= activeMaxT ? 0.85 : 0.22;
+          ctx.fillStyle = T.onSurface;
+          ctx.beginPath();
+          ctx.arc(pp.x, pp.y, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Vector arrowhead at bottom of flow-tube
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = T.onSurface;
+        ctx.beginPath();
+        ctx.moveTo(pBot.x + ux * 6, pBot.y + uy * 6);
+        ctx.lineTo(pBot.x - ux * 8 + nx * 5, pBot.y - uy * 8 + ny * 5);
+        ctx.lineTo(pBot.x - ux * 8 - nx * 5, pBot.y - uy * 8 - ny * 5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        // Draw front-half helix segments
+        for (var f = 0; f < frontSegs.length; f++) {
+          var fs = frontSegs[f];
+          ctx.save();
+          ctx.globalAlpha = fs.active ? 0.96 : 0.16;
+          ctx.strokeStyle = fs.color;
+          ctx.lineWidth = 3.8;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(fs.x0, fs.y0);
+          ctx.lineTo(fs.x1, fs.y1);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // 4. Emergence Nodes & Quark Locus Badges
+        var badgeTargets = [
+          { t: 0.16, sp: strandSpecs[0], side: -1 },
+          { t: 0.49, sp: strandSpecs[1], side: 1 },
+          { t: 0.78, sp: strandSpecs[2], side: -1 }
+        ];
+
+        for (var bt = 0; bt < badgeTargets.length; bt++) {
+          var item = badgeTargets[bt];
+          var isVisible = item.sp.minStep <= activeStep;
+          var anchorPt = spinePoint(item.sp.startT + 0.02);
+
+          // Emergence junction ring
+          ctx.save();
+          ctx.globalAlpha = isVisible ? 1.0 : 0.22;
+          ctx.fillStyle = item.sp.color;
+          ctx.beginPath();
+          ctx.arc(anchorPt.x, anchorPt.y, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Callout badge beside layer
+          var midPt = spinePoint(item.t);
+          var badgeW = g.isNarrow ? 90 : 112;
+          var badgeH = 24;
+          var offsetDist = tubeHalfW + (g.isNarrow ? 10 : 18);
+          var side = item.side;
+          if (side > 0 && midPt.x + offsetDist + badgeW > g.stageRight) {
+            side = -1;
+          }
+          var bx = side < 0 ? Math.max(10, midPt.x - offsetDist - badgeW) : (midPt.x + offsetDist);
+          var by = midPt.y - badgeH * 0.5;
+
+          // Leader line
+          ctx.strokeStyle = item.sp.color;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(midPt.x + side * (tubeHalfW * 0.9), midPt.y);
+          ctx.lineTo(side < 0 ? bx + badgeW : bx, midPt.y);
+          ctx.stroke();
+
+          // Pill body
+          ctx.fillStyle = T.surface;
+          drawRoundedRect(ctx, bx, by, badgeW, badgeH, 4);
+          ctx.fill();
+          ctx.strokeStyle = item.sp.color;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          ctx.fillStyle = T.onSurface;
+          ctx.font = `500 ${g.isNarrow ? 9.5 : 11}px ${T.fontLabel}`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          var badgeTxt = g.isNarrow ? `${item.sp.label.replace(' MeV', '')}` : item.sp.label;
+          ctx.fillText(badgeTxt, bx + badgeW * 0.5, by + badgeH * 0.5 + 0.5);
+          ctx.restore();
+        }
+
+        // 5. Electric Charge Projection Overlay (q = e sin theta)
+        if (appState.showChargeOverlay) {
+          var panelW = g.panelW;
+          var panelH = Math.min(316, h - 36);
+          var panelX = w - panelW - 14;
+          var panelY = Math.max(18, (h - panelH) * 0.5);
+
+          ctx.save();
+          ctx.fillStyle = T.overlayBg;
+          drawRoundedRect(ctx, panelX, panelY, panelW, panelH, 6);
+          ctx.fill();
+          ctx.strokeStyle = T.outline;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          // Panel Heading
+          ctx.fillStyle = T.tertiary;
+          ctx.font = `600 10px ${T.fontLabel}`;
+          ctx.textAlign = 'left';
+          ctx.fillText(`CHARGE PROJECTION`, panelX + 12, panelY + 20);
+
+          ctx.fillStyle = T.onSurfaceVariant;
+          ctx.font = `400 10px ${T.fontLabel}`;
+          ctx.fillText(`q = e sin \u03b8 (onto \u03a3)`, panelX + 12, panelY + 35);
+
+          // Polar Projection Dial
+          var dialCx = panelX + panelW * 0.44;
+          var dialCy = panelY + 114;
+          var dialR = Math.min(54, panelW * 0.25);
+
+          // Outer dial circle
+          ctx.strokeStyle = T.outlineVariant;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(dialCx, dialCy, dialR, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // 0 deg Neutrality Axis (horizontal)
+          ctx.strokeStyle = T.outline;
+          ctx.beginPath();
+          ctx.moveTo(dialCx - dialR - 10, dialCy);
+          ctx.lineTo(dialCx + dialR + 10, dialCy);
+          ctx.stroke();
+
+          // 90 deg Higgs Pressure Axis (vertical)
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath();
+          ctx.moveTo(dialCx, dialCy - dialR - 8);
+          ctx.lineTo(dialCx, dialCy + dialR + 8);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = T.onSurfaceVariant;
+          ctx.font = `400 9px ${T.fontLabel}`;
+          ctx.textAlign = 'center';
+          ctx.fillText(`+90\u00b0`, dialCx, dialCy - dialR - 12);
+          ctx.fillText(`\u221290\u00b0`, dialCx, dialCy + dialR + 17);
+          ctx.textAlign = 'left';
+          ctx.fillText(`0\u00b0`, dialCx + dialR + 12, dialCy + 3);
+
+          // Draw active quark projection rays
+          var activeQuarks = data.quarks.slice(0, activeStep);
+          var drawnUp = false;
+          var drawnDown = false;
+          var cumulativeCharge = 0;
+
+          for (var qi = 0; qi < activeQuarks.length; qi++) {
+            var qItem = activeQuarks[qi];
+            cumulativeCharge += qItem.charge;
+            var rad = (qItem.angleDeg * Math.PI) / 180;
+            var rayColor = qItem.flavor === 'up' ? T.quarkUp : T.quarkDown;
+            var vx = dialCx + Math.cos(rad) * dialR;
+            var vy = dialCy - Math.sin(rad) * dialR; // +angle goes upward
+
+            // Ray
+            ctx.strokeStyle = rayColor;
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.moveTo(dialCx, dialCy);
+            ctx.lineTo(vx, vy);
+            ctx.stroke();
+
+            // Endpoint dot
+            ctx.fillStyle = rayColor;
+            ctx.beginPath();
+            ctx.arc(vx, vy, 4, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Projection drop line onto vertical axis (sine component)
+            ctx.strokeStyle = rayColor;
+            ctx.lineWidth = 1;
+            ctx.setLineDash([2, 2]);
+            ctx.beginPath();
+            ctx.moveTo(vx, vy);
+            ctx.lineTo(dialCx, vy);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Label once per distinct angle
+            if (qItem.flavor === 'up' && !drawnUp) {
+              drawnUp = true;
+              ctx.fillStyle = T.quarkUp;
+              ctx.font = `500 9px ${T.fontLabel}`;
+              ctx.textAlign = 'left';
+              ctx.fillText(`+41.81\u00b0 (+2/3e)`, vx + 5, vy - 3);
+            }
+            if (qItem.flavor === 'down' && !drawnDown) {
+              drawnDown = true;
+              ctx.fillStyle = T.quarkDown;
+              ctx.font = `500 9px ${T.fontLabel}`;
+              ctx.textAlign = 'left';
+              ctx.fillText(`\u221219.47\u00b0 (\u22121/3e)`, vx + 5, vy + 9);
+            }
+          }
+
+          // Active Locus Summation Table inside overlay
+          var listY = dialCy + dialR + 36;
+          ctx.fillStyle = T.onSurfaceVariant;
+          ctx.font = `600 9px ${T.fontLabel}`;
+          ctx.textAlign = 'left';
+          ctx.fillText(`ACTIVE VECTOR SUM (L_c = ${activeStep})`, panelX + 12, listY);
+
+          for (var li = 0; li < activeQuarks.length; li++) {
+            var lq = activeQuarks[li];
+            var ry = listY + 17 + li * 16;
+            ctx.fillStyle = lq.flavor === 'up' ? T.quarkUp : T.quarkDown;
+            ctx.font = `500 10px ${T.fontLabel}`;
+            ctx.textAlign = 'left';
+            ctx.fillText(`${lq.displaySymbol || lq.symbol} (\u03b8=${lq.angleDeg > 0 ? '+' : ''}${lq.angleDeg.toFixed(2)}\u00b0)`, panelX + 12, ry);
+            ctx.textAlign = 'right';
+            ctx.fillText(lq.chargeLabel, panelX + panelW - 12, ry);
+          }
+
+          // Net Charge Divider & Result
+          var netY = listY + 22 + activeQuarks.length * 16;
+          ctx.strokeStyle = T.outlineVariant;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(panelX + 12, netY - 12);
+          ctx.lineTo(panelX + panelW - 12, netY - 12);
+          ctx.stroke();
+
+          ctx.fillStyle = T.onSurface;
+          ctx.font = `600 11px ${T.fontLabel}`;
+          ctx.textAlign = 'left';
+          ctx.fillText(`Net Charge`, panelX + 12, netY + 2);
+
+          ctx.fillStyle = Math.abs(cumulativeCharge) < 0.01 ? T.positive : T.primary;
+          ctx.textAlign = 'right';
+          ctx.fillText(formatSignedCharge(cumulativeCharge), panelX + panelW - 12, netY + 2);
+
+          ctx.restore();
+        }
+      }
+
+      function resizeCanvas() {
+        var canvas = document.getElementById('flowTubeCanvas');
+        var well = document.getElementById('canvasWell');
+        if (!canvas || !well) return;
+        var rect = well.getBoundingClientRect();
+        var dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(400, Math.floor(rect.height * dpr));
+        var ctx = canvas.getContext('2d');
+        if (ctx) {
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        drawScene();
+      }
+
+      function animationLoop(timestamp) {
+        if (!appState.isPlaying) {
+          animFrameId = null;
+          return;
+        }
+        if (!lastTimestamp) lastTimestamp = timestamp;
+        var dt = Math.min(0.05, (timestamp - lastTimestamp) / 1000);
+        lastTimestamp = timestamp;
+        animPhase = (animPhase + dt * 1.45) % (Math.PI * 20);
+        drawScene();
+        animFrameId = requestAnimationFrame(animationLoop);
+      }
+
+      function bindCanvasClicks() {
+        var canvas = document.getElementById('flowTubeCanvas');
+        if (!canvas) return;
+        canvas.addEventListener('click', function (ev) {
+          var rect = canvas.getBoundingClientRect();
+          var y = ev.clientY - rect.top;
+          var g = getCanvasGeometry(rect.width, rect.height);
+          if (y < g.yB1) {
+            selectStep(1);
+          } else if (y < g.yC1) {
+            selectStep(2);
+          } else {
+            selectStep(3);
+          }
+        });
+      }
+
+      async function init() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+
+        // Restore persisted state if present
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          try {
+            var saved = await window.notebookAppApi.getAppState();
+            if (saved && typeof saved === 'object') {
+              if (saved.hadron === 'proton' || saved.hadron === 'neutron') appState.hadron = saved.hadron;
+              if (saved.step === 1 || saved.step === 2 || saved.step === 3) appState.step = saved.step;
+              if (typeof saved.showChargeOverlay === 'boolean') appState.showChargeOverlay = saved.showChargeOverlay;
+              if (typeof saved.isPlaying === 'boolean' && !prefersReducedMotion) appState.isPlaying = saved.isPlaying;
+            }
+          } catch (e) {}
+        }
+
+        canvasTheme = readThemeTokens();
+        updateUI();
+        resizeCanvas();
+        bindCanvasClicks();
+
+        if (window.ResizeObserver) {
+          var well = document.getElementById('canvasWell');
+          if (well) {
+            var ro = new ResizeObserver(function () {
+              resizeCanvas();
+            });
+            ro.observe(well);
+          }
+        } else {
+          window.addEventListener('resize', resizeCanvas);
+        }
+
+        if (appState.isPlaying) {
+          if (animFrameId) cancelAnimationFrame(animFrameId);
+          animFrameId = requestAnimationFrame(animationLoop);
+        }
+
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</BaseLayout>

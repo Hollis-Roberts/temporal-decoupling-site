@@ -1,0 +1,323 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Double-Prism Hubble Refraction Explorer">
+  <section class="max-w-[1240px] mx-auto px-4 sm:px-6 py-10 space-y-8">
+    
+    <!-- PAGE HEADER -->
+    <div class="space-y-3">
+      <span class="font-mono text-xs uppercase tracking-[0.06em] text-[#dfaa5b]">
+        Sub-Paper B · Cosmological Line-of-Sight Optics
+      </span>
+      <h1 class="font-serif text-3xl sm:text-4xl font-medium text-[#f2ece1]">
+        Double-Prism Hubble Refraction Explorer
+      </h1>
+      <p class="text-sm text-[#9ba8bf] max-w-3xl leading-relaxed">
+        Resolving the $5\sigma$ Hubble tension between local distance-ladder expansion rates and early-universe CMB baselines through environmental proper-time causal refraction.
+      </p>
+    </div>
+
+    <!-- MODULE 2 CONTAINER -->
+    <div id="module-hubble" class="p-6 rounded-lg bg-[#111b2e] border border-[#21304d] space-y-6">
+      
+      <!-- MODULE HEADER -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#21304d]">
+        <div>
+          <span class="font-mono text-xs text-[#7cc4e8] uppercase tracking-[0.06em]">
+            Module 02 · Interactive Simulator
+          </span>
+          <h2 class="font-serif text-2xl font-medium text-[#f2ece1] mt-1">
+            Refraction &amp; 14-Survey Audit Ledger
+          </h2>
+        </div>
+        <span class="px-3 py-1 rounded bg-[#dfaa5b]/14 border border-[#dfaa5b]/35 text-[#dfaa5b] font-mono text-xs tracking-[0.06em]">
+          5σ Hubble Tension Resolution · Δμ = 0.000 mag Intra-Galactic
+        </span>
+      </div>
+
+      <!-- GUIDE PAIR -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-4 rounded bg-[#0e1626] border border-[#21304d] space-y-2">
+          <p class="font-mono text-xs text-[#7cc4e8] uppercase tracking-[0.06em]">What It Is For</p>
+          <p class="text-xs text-[#9ba8bf] leading-relaxed">
+            Resolves the $5\sigma$ discrepancy between local distance-ladder expansion rates ($73.04 \pm 1.04\text&#123; km/s/Mpc&#125;$, SH0ES) and early-universe CMB baselines ($67.40 \pm 0.50\text&#123; km/s/Mpc&#125;$, Planck) without inventing dark energy dynamics. Demonstrates how the Master-Lock Identity ($M = 1.0442$) acts as an intergalactic refractive index across cosmic density tiers.
+          </p>
+        </div>
+        
+        <div class="p-4 rounded bg-[#0e1626] border border-[#dfaa5b]/30 space-y-2">
+          <p class="font-mono text-xs text-[#dfaa5b] uppercase tracking-[0.06em]">How to Use It</p>
+          <ol class="list-decimal list-inside text-xs text-[#9ba8bf] space-y-1 leading-relaxed">
+            <li>Select an <strong>Observational Line-of-Sight Regime</strong> (Intra-Galactic, Tier 1 Phase D, Tier 2 Phase C, or Tier 3 Phase B).</li>
+            <li>Adjust the <strong>Local Anchor $H_&#123;\text&#123;Local&#125;&#125;$</strong> or test perturbations to the <strong>Master-Lock Index $M$</strong> ($1.0442$).</li>
+            <li>Inspect the double-prism schematic and 14-survey audit table to compare predicted curves against published datasets.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- CONTROLS & VISUALIZER GRID -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- LEFT: CONTROLS (5 COLS) -->
+        <div class="lg:col-span-5 p-5 rounded bg-[#0e1626] border border-[#21304d] space-y-4">
+          
+          <!-- SLIDER: H_LOCAL -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between items-center text-xs font-mono">
+              <span>Local Phase D Anchor ($H_&#123;\text&#123;Local&#125;&#125;$)</span>
+              <strong id="hLocalVal" class="text-[#dfaa5b]">73.04 km/s/Mpc</strong>
+            </div>
+            <input 
+              type="range" 
+              id="hubbleLocalSlider" 
+              min="68.0" 
+              max="76.0" 
+              step="0.01" 
+              value="73.04" 
+              class="w-full accent-[#dfaa5b] cursor-pointer"
+            />
+          </div>
+
+          <!-- SLIDER: MASTER-LOCK INDEX -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between items-center text-xs font-mono">
+              <span class="text-[#9ba8bf]">Master-Lock Refractive Index ($M$)</span>
+              <strong id="hMVal" class="text-[#dfaa5b]">1.0442</strong>
+            </div>
+            <input 
+              type="range" 
+              id="hubbleMSlider" 
+              min="1.0000" 
+              max="1.0800" 
+              step="0.0001" 
+              value="1.0442" 
+              class="w-full accent-[#dfaa5b] cursor-pointer"
+            />
+          </div>
+
+          <!-- SELECT: LINE OF SIGHT -->
+          <div class="space-y-1.5">
+            <label for="sightlineSelect" class="block text-xs font-mono text-[#9ba8bf]">
+              Observational Line-of-Sight Regime
+            </label>
+            <select 
+              id="sightlineSelect" 
+              class="w-full p-2 rounded bg-[#0a101d] border border-[#21304d] text-xs font-mono text-[#f2ece1] focus:border-[#dfaa5b] focus:outline-none"
+            >
+              <option value="tier3">Tier 3: Phase B Pristine Void / CMB (2 Refractive Steps: ÷ M²)</option>
+              <option value="tier2">Tier 2: Phase C Cosmic Web Filament / TRGB (1 Step: ÷ M)</option>
+              <option value="tier1">Tier 1: Phase D Local Baryonic Well / SH0ES (0 Steps)</option>
+              <option value="ngc4258">Intra-Galactic Anchor: NGC 4258 Uniform Well (Δμ = 0.000 mag)</option>
+            </select>
+          </div>
+
+          <!-- RESET BUTTON -->
+          <div>
+            <button 
+              type="button" 
+              id="btnResetHubble"
+              class="min-h-[44px] px-4 py-2 rounded bg-transparent hover:bg-[#17243c] border border-[#384d73] text-[#f2ece1] font-mono text-xs uppercase tracking-[0.04em] transition-all"
+            >
+              Restore Canonical v11.0 Values
+            </button>
+          </div>
+
+          <!-- DYNAMIC OBSERVATION WELL -->
+          <div id="hubbleReadoutWell" class="p-4 rounded bg-[#0a101d] border border-[#21304d] font-mono text-xs space-y-1.5 text-[#f2ece1]">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+        <!-- RIGHT: SVG PRISM & SURVEY LEDGER (7 COLS) -->
+        <div class="lg:col-span-7 space-y-4">
+          
+          <!-- DOUBLE PRISM SVG CANVAS -->
+          <div class="p-3 rounded bg-[#0a101d] border border-[#21304d] overflow-x-auto">
+            <svg id="hubblePrismSvg" viewBox="0 0 680 230" class="w-full h-auto min-w-[500px]" role="img" aria-label="Double-Prism Causal Refraction Diagram"></svg>
+          </div>
+
+          <!-- 14-SURVEY COMPARISON TABLE -->
+          <div class="max-h-[280px] overflow-y-auto border border-[#21304d] rounded bg-[#0e1626]">
+            <table class="w-full text-left font-mono text-xs">
+              <thead class="bg-[#111b2e] sticky top-0 border-b border-[#21304d] text-[#7cc4e8]">
+                <tr>
+                  <th class="p-2.5">Survey &amp; Method</th>
+                  <th class="p-2.5">Phase Tier</th>
+                  <th class="p-2.5 text-right">Observed H₀</th>
+                  <th class="p-2.5 text-right">Predicted</th>
+                  <th class="p-2.5 text-right">Residual</th>
+                </tr>
+              </thead>
+              <tbody id="surveyAuditBody" class="divide-y divide-[#21304d]/60 text-[#f2ece1]">
+                <!-- Populated dynamically via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+</BaseLayout>
+
+<!-- CLIENT SCRIPT TO POWER THE INTERACTIVE SIMULATOR -->
+<script is:inline>
+  document.addEventListener("DOMContentLoaded", function () {
+    
+    // 14 Canonical Cosmology Datasets
+    const HUBBLE_SURVEYS = [
+      { name: "SH0ES HST Cepheid/SNe Ia", tier: "Tier 1 (Phase D)", obs: 73.04, err: "± 1.04", steps: 0 },
+      { name: "Megamaser Cosmology Project", tier: "Tier 1 (Phase D)", obs: 73.90, err: "± 3.00", steps: 0 },
+      { name: "SNe Ia Surface-Calibrator Subset", tier: "Tier 1 (Phase D)", obs: 73.30, err: "± 1.40", steps: 0 },
+      { name: "CCHP TRGB (Freedman et al.)", tier: "Tier 2 (Phase C)", obs: 69.80, err: "± 1.70", steps: 1 },
+      { name: "TDCOSMO / H0LiCOW Strong Lensing", tier: "Tier 2 (Phase C)", obs: 69.90, err: "± 2.00", steps: 1 },
+      { name: "Surface Brightness Fluctuations", tier: "Tier 2 (Phase C)", obs: 70.50, err: "± 2.40", steps: 1 },
+      { name: "Miras Variable Stars (HST/JWST)", tier: "Tier 2 (Phase C)", obs: 70.10, err: "± 2.60", steps: 1 },
+      { name: "Type II SNe Expanding Photosphere", tier: "Tier 2 (Phase C)", obs: 70.20, err: "± 3.10", steps: 1 },
+      { name: "Planck 2018 CMB Baseline", tier: "Tier 3 (Phase B)", obs: 67.40, err: "± 0.50", steps: 2 },
+      { name: "DESI / SDSS BAO Clustering", tier: "Tier 3 (Phase B)", obs: 67.70, err: "± 0.80", steps: 2 },
+      { name: "ACT + WMAP CMB Baseline", tier: "Tier 3 (Phase B)", obs: 67.60, err: "± 1.10", steps: 2 },
+      { name: "KBC Large-Scale Void Profile", tier: "Tier 3 (Phase B)", obs: 66.50, err: "± 1.50", steps: 2 },
+      { name: "Dark Energy Survey (DES) Y3", tier: "Tier 3 (Phase B)", obs: 67.20, err: "± 1.20", steps: 2 },
+      { name: "Primordial Deuterium (BBN)", tier: "Tier 3 (Phase B)", obs: 66.90, err: "± 1.40", steps: 2 }
+    ];
+
+    // State Variables
+    let hLocal = 73.04;
+    let hM = 1.0442;
+    let sightline = "tier3";
+
+    // DOM Elements
+    const sliderLocal = document.getElementById("hubbleLocalSlider");
+    const sliderM = document.getElementById("hubbleMSlider");
+    const selectSightline = document.getElementById("sightlineSelect");
+    const btnReset = document.getElementById("btnResetHubble");
+    const lblLocal = document.getElementById("hLocalVal");
+    const lblM = document.getElementById("hMVal");
+    const readoutWell = document.getElementById("hubbleReadoutWell");
+    const prismSvg = document.getElementById("hubblePrismSvg");
+    const tableBody = document.getElementById("surveyAuditBody");
+
+    function renderHubbleExplorer() {
+      const h1 = hLocal;
+      const m = hM;
+      const h2 = h1 / m;
+      const h3 = h1 / (m * m);
+      const timeBoost = ((m * m - 1) * 100).toFixed(2);
+
+      if (lblLocal) lblLocal.textContent = h1.toFixed(2) + " km/s/Mpc";
+      if (lblM) lblM.textContent = m.toFixed(4);
+
+      // Render Readout Well Text
+      if (readoutWell) {
+        let focusNote = "";
+        if (sightline === "ngc4258") {
+          focusNote = "NGC 4258 Intra-Galactic Well: Megamaser μ₀ = 29.397 ± 0.032 · Disk Cepheid μ₀ = 29.398 ± 0.032 · Halo TRGB μ₀ = 29.380 ± 0.040 (Δμ ≤ 0.018 mag · zero internal step).";
+        } else if (sightline === "tier1") {
+          focusNote = `Active Sightline: Tier 1 Unrefracted Phase D Host (0 steps) → ${h1.toFixed(2)} km/s/Mpc.`;
+        } else if (sightline === "tier2") {
+          focusNote = `Active Sightline: Tier 2 Phase C Cosmic Web Filament (1 step ÷ M) → ${h2.toFixed(2)} km/s/Mpc.`;
+        } else {
+          focusNote = `Active Sightline: Tier 3 Phase B Pristine Void / CMB (2 steps ÷ M²) → ${h3.toFixed(2)} km/s/Mpc · JWST z>10 Proper Time Boost: +${timeBoost}%.`;
+        }
+
+        readoutWell.innerHTML = `
+          <div class="flex justify-between"><span>Tier 1 (Phase D Local Well):</span><strong class="text-[#dfaa5b]">${h1.toFixed(2)} km/s/Mpc</strong></div>
+          <div class="flex justify-between"><span>Tier 2 (Phase C Filament, ÷ M):</span><strong class="text-[#52d19c]">${h2.toFixed(2)} km/s/Mpc</strong></div>
+          <div class="flex justify-between"><span>Tier 3 (Phase B Void, ÷ M²):</span><strong class="text-[#7cc4e8]">${h3.toFixed(2)} km/s/Mpc</strong></div>
+          <div class="border-t border-[#21304d] pt-2 mt-2 text-[#9ba8bf] font-sans text-[11px] leading-relaxed">
+            ${focusNote}
+          </div>
+        `;
+      }
+
+      // Render Double-Prism SVG Diagram
+      if (prismSvg) {
+        const op1 = (sightline === 'tier1' || sightline === 'ngc4258') ? '1' : '0.45';
+        const op2 = sightline === 'tier2' ? '1' : '0.45';
+        const op3 = sightline === 'tier3' ? '1' : '0.45';
+
+        prismSvg.innerHTML = `
+          <rect x="0" y="0" width="680" height="230" fill="#0a101d"/>
+          
+          <!-- Three Tier Regions -->
+          <rect x="20" y="25" width="195" height="175" fill="#0e1626" stroke="#21304d" opacity="${op1}"/>
+          <rect x="235" y="25" width="200" height="175" fill="#111b2e" stroke="#21304d" opacity="${op2}"/>
+          <rect x="455" y="25" width="205" height="175" fill="#17243c" stroke="#21304d" opacity="${op3}"/>
+
+          <!-- Double Prisms -->
+          <polygon points="225,58 242,100 225,142 208,100" fill="#dfaa5b" fill-opacity="0.2" stroke="#dfaa5b" stroke-width="1.5"/>
+          <polygon points="445,70 462,115 445,160 428,115" fill="#7cc4e8" fill-opacity="0.2" stroke="#7cc4e8" stroke-width="1.5"/>
+
+          <!-- Beam Path -->
+          <line x1="40" y1="88" x2="225" y2="100" stroke="#dfaa5b" stroke-width="3"/>
+          <line x1="225" y1="100" x2="445" y2="115" stroke="#52d19c" stroke-width="3"/>
+          <line x1="445" y1="115" x2="640" y2="132" stroke="#7cc4e8" stroke-width="3"/>
+
+          <!-- Tier Labels -->
+          <text x="34" y="47" fill="#dfaa5b" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">TIER 1 · PHASE D</text>
+          <text x="34" y="162" fill="#f2ece1" font-family="EB Garamond, serif" font-size="24">${h1.toFixed(2)}</text>
+          <text x="34" y="182" fill="#9ba8bf" font-family="JetBrains Mono, monospace" font-size="9.5">Unrefracted · SH0ES / NGC 4258</text>
+
+          <text x="250" y="47" fill="#52d19c" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">TIER 2 · PHASE C (÷ M)</text>
+          <text x="250" y="162" fill="#f2ece1" font-family="EB Garamond, serif" font-size="24">${h2.toFixed(2)}</text>
+          <text x="250" y="182" fill="#9ba8bf" font-family="JetBrains Mono, monospace" font-size="9.5">Single Prism · TRGB / TDCOSMO</text>
+
+          <text x="470" y="47" fill="#7cc4e8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">TIER 3 · PHASE B (÷ M²)</text>
+          <text x="470" y="162" fill="#f2ece1" font-family="EB Garamond, serif" font-size="24">${h3.toFixed(2)}</text>
+          <text x="470" y="182" fill="#9ba8bf" font-family="JetBrains Mono, monospace" font-size="9.5">Double Prism · Planck CMB / BAO</text>
+        `;
+      }
+
+      // Render 14 Survey Table Rows
+      if (tableBody) {
+        tableBody.innerHTML = HUBBLE_SURVEYS.map(s => {
+          const pred = s.steps === 0 ? h1 : (s.steps === 1 ? h2 : h3);
+          const diff = s.obs - pred;
+          const sign = diff >= 0 ? "+" : "";
+          const badgeColor = s.steps === 0 ? "bg-[#dfaa5b]/14 border-[#dfaa5b]/35 text-[#dfaa5b]" : (s.steps === 1 ? "bg-[#52d19c]/14 border-[#52d19c]/35 text-[#52d19c]" : "bg-[#7cc4e8]/14 border-[#7cc4e8]/35 text-[#7cc4e8]");
+          return `
+            <tr class="hover:bg-[#17243c]/50 transition-colors">
+              <td class="p-2.5 font-sans">${s.name}</td>
+              <td class="p-2.5"><span class="px-2 py-0.5 rounded border text-[10px] ${badgeColor}">${s.tier}</span></td>
+              <td class="p-2.5 text-right font-mono">${s.obs.toFixed(2)} ${s.err}</td>
+              <td class="p-2.5 text-right font-mono text-[#dfaa5b] font-bold">${pred.toFixed(2)}</td>
+              <td class="p-2.5 text-right font-mono text-[#7cc4e8]">${sign}${diff.toFixed(2)}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+    }
+
+    // Event Listeners
+    sliderLocal?.addEventListener("input", (e) => {
+      hLocal = parseFloat(e.target.value);
+      renderHubbleExplorer();
+    });
+
+    sliderM?.addEventListener("input", (e) => {
+      hM = parseFloat(e.target.value);
+      renderHubbleExplorer();
+    });
+
+    selectSightline?.addEventListener("change", (e) => {
+      sightline = e.target.value;
+      renderHubbleExplorer();
+    });
+
+    btnReset?.addEventListener("click", () => {
+      hLocal = 73.04;
+      hM = 1.0442;
+      sightline = "tier3";
+      if (sliderLocal) sliderLocal.value = "73.04";
+      if (sliderM) sliderM.value = "1.0442";
+      if (selectSightline) selectSightline.value = "tier3";
+      renderHubbleExplorer();
+    });
+
+    // Initial Render
+    renderHubbleExplorer();
+  });
+</script>

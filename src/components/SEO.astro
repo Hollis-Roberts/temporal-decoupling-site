@@ -1,75 +1,32 @@
 ---
 interface Props {
-  title: string;
-  description: string;
+  title?: string;
+  description?: string;
   image?: string;
-  article?: boolean;
-  publishedTime?: string;
-  modifiedTime?: string;
-  authors?: string[];
 }
 
-const { title, description, image = '/images/og-image.jpg', article = false } = Astro.props;
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const {
+  title = "Temporal Decoupling Framework",
+  description = "A unified quantum hydrodynamic theory deriving zero-parameter hadronic mass synthesis and resolving the 5-sigma Hubble tension.",
+  image = "/og-image.png"
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://temporaldecoupling.com');
 ---
 
-<!-- Basic Meta Tags -->
-<title>{title}</title>
-<meta name="description" content={description} />
-<meta name="keywords" content="physics, cosmology, quantum mechanics, framework" />
-<meta name="author" content="Your Name" />
+<!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />
 
 <!-- Open Graph / Facebook -->
-<meta property="og:type" content={article ? 'article' : 'website'} />
-<meta property="og:url" content={canonicalURL} />
+<meta property="og:type" content="website" />
+<meta property="og:url" content={Astro.url} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={image} />
-<meta property="og:site_name" content="Your Site Name" />
+<meta property="og:image" content={new URL(image, canonicalURL)} />
 
 <!-- Twitter -->
 <meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={canonicalURL} />
+<meta property="twitter:url" content={Astro.url} />
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={image} />
-
-<!-- Article-specific tags -->
-{article && (
-  <>
-    <meta property="article:published_time" content={Astro.props.publishedTime} />
-    <meta property="article:modified_time" content={Astro.props.modifiedTime} />
-    {Astro.props.authors?.map(author => (
-      <meta property="article:author" content={author} />
-    ))}
-  </>
-)}
-
-function getStructuredData(props, url) {
-  const baseData = {
-    "@context": "https://schema.org",
-    "@type": props.article ? "Article" : "WebPage",
-    "headline": props.title,
-    "description": props.description,
-    "url": url.href,
-    "image": props.image,
-  };
-
-  if (props.article) {
-    return {
-      ...baseData,
-      "datePublished": props.publishedTime,
-      "dateModified": props.modifiedTime,
-      "author": props.authors?.map(author => ({
-        "@type": "Person",
-        "name": author
-      }))
-    };
-  }
-
-  return baseData;
-}
-
-<!-- Structured Data -->
-<script type="application/ld+json" set:html={JSON.stringify(getStructuredData(Astro.props, canonicalURL))} />
+<meta property="twitter:image" content={new URL(image, canonicalURL)} />

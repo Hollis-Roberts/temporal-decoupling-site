@@ -1,68 +1,482 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const rosettaStone = [
+  { 
+    term: "The Timeless Sea (TSC)", 
+    std: "Static 3D Vacuum Continuum", 
+    desc: String.raw`Absolute 3D background medium \((\rho_0 = 6.7\times 10^{17}\text{ kg/m}^3,\ P_0 = 6.022\times 10^{34}\text{ Pa})\).` 
+  },
+  { 
+    term: String.raw`Timeline Hypersurface \((\Sigma)\)`, 
+    std: "Moving 4D Observer Frame", 
+    desc: String.raw`4D wave boundary membrane sweeping forward at wave speed \(c = \sqrt{P_0/\rho_0} \approx 3\times 10^8\text{ m/s}\).` 
+  },
+  { 
+    term: "Flow-Tube / Locus", 
+    std: "Worldline Locus / Trajectory", 
+    desc: String.raw`Stationary 3D vortex filament sampled sequentially as \(\Sigma\) sweeps across it.` 
+  },
+  { 
+    term: String.raw`Scalar Pressure Push \((-\nabla P)\)`, 
+    std: String.raw`Gravitational Acceleration \((\mathbf{g})\)`, 
+    desc: String.raw`Hydrodynamic pressure push \((\mathbf{g} = -\frac{1}{\rho_0}\nabla P)\), replacing metric spacetime curvature.` 
+  },
+  { 
+    term: String.raw`Master-Lock Identity \((M = 1.0442)\)`, 
+    std: "Universal Scaling & Refractive Index", 
+    desc: "Invariant factor governing intergalactic light refraction and subatomic mass bounds." 
+  },
+  { 
+    term: "Causal Layers (Phases A–D)", 
+    std: "Cosmic Density & Pressure Regimes", 
+    desc: "Environmental density tiers: Void (B), Cosmic Web (C), and Galactic Disk Wells (D)." 
+  },
+  { 
+    term: String.raw`Lepton Immunity \((V_{\text{bulk}} = 0)\)`, 
+    std: "Bulk Mass Gap Exemption", 
+    desc: String.raw`Class 2 shallow surface creases displace zero 3D volume, yielding \(M_e = 0.511\text{ MeV}\).` 
+  },
+];
 ---
-<BaseLayout title="Temporal Decoupling V7" description="A unified visual framework for time, gravity, and quantum topology.">
-  <main>
-    <!-- Hero Section -->
-    <section style="padding: 6rem 2rem; text-align: center; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #f8fafc;">
-      <h1 style="font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 1rem; font-weight: 700; letter-spacing: -0.02em;">Temporal Decoupling V7</h1>
-      <p style="font-size: 1.2rem; max-width: 800px; margin: 0 auto 2rem; color: #cbd5e1; line-height: 1.6;">
-        Observable reality emerges from the geometric intersection of a four-dimensional timeline hypersurface (Σ) sweeping through a static background scalar medium (the Timeless Sea, or TSC). Time, gravity, and the quantum particle spectrum are parallel, emergent effects of this single mechanical process.
-      </p>
-      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-        <a href="/framework/v7-overview/" style="padding: 0.8rem 1.6rem; background: #2563eb; color: white; border-radius: 8px; text-decoration: none; font-weight: 500; transition: background 0.2s;">Explore the Framework</a>
-        <a href="/visual-models/" style="padding: 0.8rem 1.6rem; background: transparent; border: 1px solid #94a3b8; color: #f8fafc; border-radius: 8px; text-decoration: none;">View Visual Models</a>
-        <a href="https://doi.org/10.5281/zenodo.21015675" target="_blank" rel="noopener" style="padding: 0.8rem 1.6rem; background: transparent; border: 1px solid #94a3b8; color: #f8fafc; border-radius: 8px; text-decoration: none;">Read the Paper (Zenodo)</a>
-      </div>
-    </section>
 
-    <!-- Core Pillars -->
-    <section style="padding: 4rem 2rem; max-width: 1200px; margin: 0 auto;">
-      <h2 style="text-align: center; margin-bottom: 3rem; font-size: 2rem; color: #0f172a;">The V7 Architecture</h2>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;">
-        
-        <!-- Pillar 1: Chronometric Layers -->
-        <div style="background: #ffffff; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid #e2e8f0;">
-          <h3 style="color: #0f172a; margin-top: 0;">Nested Chronometric Architecture (A-B-C-D)</h3>
-          <p style="color: #475569; line-height: 1.6;">Reality is structured in overlapping time layers. <strong>Phase B</strong> (Expansion Void) encloses <strong>Phase C</strong> (Threshold Time), which wraps <strong>Phase D</strong> (Local Time/Ignition). Dark matter resides in the uncoupled Threshold layer, geometrically locked at 45° symmetry.</p>
-          <a href="/framework/v7-overview/" style="color: #2563eb; text-decoration: none; font-weight: 500;">Read the architecture →</a>
+<BaseLayout 
+  title="Temporal Decoupling Framework | Unified Substrate Mechanics"
+  description="A unified quantum hydrodynamic theory deriving zero-parameter hadronic mass synthesis and resolving the 5-sigma Hubble tension via line-of-sight causal layer refraction."
+>
+  <!-- HERO SECTION -->
+  <section class="relative pt-12 pb-16 lg:pt-20 lg:pb-24 overflow-hidden border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- SINGLE UNIVERSE CLARIFICATION BANNER -->
+      <div class="mb-8 p-4 rounded-xl bg-cyan-950/40 border border-cyan-500/30 backdrop-blur-sm">
+        <div class="flex items-start gap-3">
+          <span class="text-xl">💡</span>
+          <div class="text-xs sm:text-sm text-cyan-200/90 leading-relaxed">
+            <strong class="text-cyan-400 font-semibold">Theoretical Clarification:</strong> 
+            The <strong>Timeless Sea (TSC)</strong> is <em>NOT</em> a multiverse, parallel dimension, or alternate universe. It is the single, unbroken, 3D elastic fluid background (the physical vacuum) of <strong>our one universe</strong>. Similarly, <strong>Causal Layers (Phases A–D)</strong> represent environmental density and pressure regimes—ranging from intergalactic voids to cosmic web filaments and dense galactic wells.
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center max-w-3xl mx-auto space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-700 text-xs font-mono text-cyan-400">
+          <span>Zero Fitted Parameters</span>
+          <span class="text-slate-600">•</span>
+          <span>Master-Lock M = 1.0442</span>
         </div>
 
-        <!-- Pillar 2: Particle Topology -->
-        <div style="background: #ffffff; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid #e2e8f0;">
-          <h3 style="color: #0f172a; margin-top: 0;">Hydrodynamic Intersection Topology</h3>
-          <p style="color: #475569; line-height: 1.6;">Particles are geometric intersections of the timeline hypersurface (Σ) with static TSC entities. <strong>Intersection depth</strong> determines rest mass (hydrodynamic resistance). <strong>Intersection tilt</strong> determines electric charge (asymmetric fluid vortices). The 45° stability lock explains dark matter neutrality.</p>
-          <a href="/framework/v7-particle-map/" style="color: #2563eb; text-decoration: none; font-weight: 500;">View the dual-dial map →</a>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-100 leading-tight">
+          Temporal Decoupling Framework
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed font-light">
+          An effective quantum hydrodynamic field theory formulating gravity as an ambient scalar pressure push, zero-parameter hadronic mass synthesis, and intergalactic line-of-sight double-prism causal layer refraction.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-4 pt-4">
+          <a
+            href="/particles/proton"
+            class="px-6 py-3 rounded-lg bg-cyan-500 text-slate-950 font-semibold text-sm hover:bg-cyan-400 transition-all shadow-lg shadow-cyan-500/20"
+          >
+            Launch Proton Model (938.27 MeV) →
+          </a>
+          <a
+            href="/manuscripts"
+            class="px-6 py-3 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 font-semibold text-sm hover:border-slate-500 transition-all"
+          >
+            Explore Manuscripts
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-PILLAR CONCEPTUAL PRIMER -->
+  <section class="py-16 bg-slate-950 border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="text-xs font-mono uppercase tracking-widest text-cyan-400 font-semibold">Foundational Physics</h2>
+        <p class="text-2xl sm:text-3xl font-bold text-slate-100 mt-2">The Three Pillars of Substrate Mechanics</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Pillar 1 -->
+        <div class="p-6 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-slate-700 transition-all">
+          <div class="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center font-mono font-bold text-cyan-400 mb-4">
+            01
+          </div>
+          <h3 class="text-lg font-bold text-slate-100 mb-2">Continuum Hydrodynamics</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Replaces metric spacetime curvature with an ambient scalar pressure gradient push:
+            <span class="block font-mono text-cyan-300 my-2 text-center text-xs">{String.raw`\( \mathbf{g} = -\frac{1}{\rho_0}\nabla P \)`}</span>
+            Matter displaces volume, creating inward pressure potential deficits 
+            <span class="block font-mono text-cyan-300 my-2 text-center text-xs">{String.raw`\( \nabla^2 P = 4\pi G \rho_0 \rho_m \)`}</span>
+          </p>
         </div>
 
-        <!-- Pillar 3: Falsifiable Predictions -->
-        <div style="background: #ffffff; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid #e2e8f0;">
-          <h3 style="color: #0f172a; margin-top: 0;">Falsifiable Predictions</h3>
-          <p style="color: #475569; line-height: 1.6;">Building on the <strong>COW experiment</strong> (1975) which proved gravity affects quantum phase, this framework predicts gravity also affects quantum <em>decoherence</em>. At the Sun-Earth L2 Lagrange point (ρ reduced ~1/240), qubit coherence times (T₂) should exhibit a <strong>baseline improvement of ≥10×</strong>, with scaling potential reaching <strong>up to ~250×</strong> under optimal decoupling conditions (consistent with V6 preliminary modeling).</p>
-          <p style="color: #475569; line-height: 1.6; margin-top: 0.75rem;"><strong>Secondary Test:</strong> Ground-based atomic clocks should show temporal drift correlating with dark matter density maps. <strong>Falsification Threshold:</strong> If T₂ scaling shows &lt;10× improvement at L2, the timeline-coupling hypothesis is rejected.</p>
-          <a href="/framework/v7-predictions/" style="color: #2563eb; text-decoration: none; font-weight: 500;">See the experimental tests →</a>
+        <!-- Pillar 2 -->
+        <div class="p-6 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-slate-700 transition-all">
+          <div class="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center font-mono font-bold text-cyan-400 mb-4">
+            02
+          </div>
+          <h3 class="text-lg font-bold text-slate-100 mb-2">The Dual-Frame Postulate</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Separates the static 3D elastic background medium (the <em>Timeless Sea</em>) from the 4D observer timeline membrane (<em>&Sigma;</em>) sweeping forward at acoustic wave speed:
+            <span class="block font-mono text-cyan-300 my-2 text-center text-xs">{String.raw`\(c = \sqrt{P_0 / \rho_0} \approx 2.9979 \times 10^8\text{ m/s}\)`}</span>
+          </p>
         </div>
 
+        <!-- Pillar 3 -->
+        <div class="p-6 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-slate-700 transition-all">
+          <div class="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center font-mono font-bold text-cyan-400 mb-4">
+            03
+          </div>
+          <h3 class="text-lg font-bold text-slate-100 mb-2">Causal Layer Stratification</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Density-dependent proper time accumulation rates dictate local clock speeds across Cosmic Voids (B), Cosmic Filaments (C), and Galactic Wells (D):
+            <span class="block font-mono text-cyan-300 my-2 text-center text-xs">{String.raw`\(T(\rho) = \beta \rho^{0.044}\)`}</span>
+          </p>
+        </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Core Postulate Quote -->
-    <section style="padding: 4rem 2rem; background: #f8fafc; text-align: center;">
-      <blockquote style="max-width: 800px; margin: 0 auto; font-size: 1.25rem; font-style: italic; color: #334155; border-left: 4px solid #2563eb; padding-left: 1.5rem; text-align: left; line-height: 1.6;">
-        "Time is not a background stage; it is a local phenomenon that emerges wherever matter accumulates. Gravity is not a fundamental force; it is the inward pressure of the background medium reacting to matter density."
-      </blockquote>
-      <p style="margin-top: 1.5rem; color: #64748b; font-size: 0.95rem;">— Hollis Roberts, <em>Temporal Decoupling v7</em></p>
-    </section>
-
-    <!-- Quick Navigation -->
-    <section style="padding: 4rem 2rem; max-width: 900px; margin: 0 auto; text-align: center;">
-      <h2 style="margin-bottom: 2rem; color: #0f172a;">Navigate the Framework</h2>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; text-align: left;">
-        <a href="/framework/01-gradient/" style="padding: 1rem; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; text-decoration: none; color: #0f172a; transition: border-color 0.2s;">1. The Temporal Gradient</a>
-        <a href="/framework/v7-overview/" style="padding: 1rem; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; text-decoration: none; color: #0f172a;">2. A-B-C-D Chronometric Architecture</a>
-        <a href="/framework/v7-particle-map/" style="padding: 1rem; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; text-decoration: none; color: #0f172a;">3. Hydrodynamic Particle Map</a>
-        <a href="/visual-models/pulse-propulsion/" style="padding: 1rem; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; text-decoration: none; color: #0f172a;">10. Temporal Pulse Propulsion</a>
+  <!-- ROSETTA STONE TRANSLATION TABLE -->
+  <section class="py-16 bg-slate-900/40 border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <h2 class="text-xs font-mono uppercase tracking-widest text-cyan-400 font-semibold">Terminology Guide</h2>
+        <p class="text-2xl sm:text-3xl font-bold text-slate-100 mt-2">Substrate Ontology vs. Standard Physics Jargon</p>
       </div>
-    </section>
-  </main>
+
+      <div class="overflow-x-auto rounded-xl border border-slate-800">
+        <table class="w-full text-left text-xs sm:text-sm text-slate-300">
+          <thead class="bg-slate-900 text-slate-200 font-mono text-xs uppercase border-b border-slate-800">
+            <tr>
+              <th class="px-4 py-3.5 w-1/3">Substrate Framework Term</th>
+              <th class="px-4 py-3.5 w-1/3">Standard Physics Equivalent</th>
+              <th class="px-4 py-3.5 w-1/3">Physical Meaning</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/60">
+            {rosettaStone.map((row) => (
+              <tr class="hover:bg-slate-900/50 transition-colors">
+                <td class="px-4 py-3 font-semibold text-cyan-300 font-mono text-xs">{row.term}</td>
+                <td class="px-4 py-3 font-semibold text-slate-200">{row.std}</td>
+                <td class="px-4 py-3 text-slate-400 leading-relaxed text-xs">{row.desc}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="monograph-reader-section" class="w-full max-w-7xl mx-auto px-[2rem] py-10 space-y-6">
+  
+  <!-- SECTION HEADER -->
+  <div class="space-y-2">
+    <span class="font-mono text-xs uppercase tracking-[0.06em] text-[#dfaa5b]">
+      Archival Pre-Print Library · Inline Monograph Reader
+    </span>
+    <h2 class="font-serif text-3xl sm:text-4xl font-medium text-[#f2ece1]">
+      Full Paper Suite &amp; Mathematical Foundations
+    </h2>
+    <p class="text-xs text-[#9ba8bf] max-w-3xl leading-relaxed">
+      Inspect abstracts, derived equations, Zenodo archival identifiers, and full theoretical section breakdowns across the complete four-paper suite.
+    </p>
+  </div>
+
+  <!-- READER CONTAINER PANEL -->
+  <div class="p-6 rounded-lg bg-[#111b2e] border border-[#21304d] space-y-6" id="monographReader">
+    
+    <!-- HEADER BAR WITH ACTIONS -->
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#21304d]">
+      <div>
+        <span class="font-mono text-xs text-[#7cc4e8] uppercase tracking-[0.06em]">
+          Inline Monograph Reader · Full Source View
+        </span>
+        <h3 id="readerHeading" class="font-serif text-2xl font-medium text-[#f2ece1] mt-1">
+          Paper 1: Substrate Mechanics &amp; Continuum Ontology
+        </h3>
+      </div>
+
+      <div>
+        <button 
+          type="button" 
+          id="btnExportText"
+          class="min-h-[44px] px-4 py-2 rounded bg-transparent hover:bg-[#17243c] border border-[#384d73] text-[#f2ece1] font-mono text-xs uppercase tracking-[0.04em] transition-all flex items-center gap-2"
+        >
+          <svg class="w-4 h-4 text-[#dfaa5b]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+          </svg>
+          Download Summary (.txt)
+        </button>
+      </div>
+    </div>
+
+    <!-- TABS BAR -->
+    <div class="flex flex-wrap gap-2 border-b border-[#21304d] pb-3" role="tablist">
+      <button 
+        type="button" 
+        class="reader-tab px-4 py-2 rounded font-mono text-xs tracking-[0.06em] uppercase transition-all bg-[#dfaa5b]/15 text-[#dfaa5b] shadow-[inset_0_-2px_0_#dfaa5b]"
+        data-paper="paper1"
+      >
+        Paper 1: Foundations
+      </button>
+      <button 
+        type="button" 
+        class="reader-tab px-4 py-2 rounded font-mono text-xs tracking-[0.06em] uppercase transition-all text-[#9ba8bf] hover:text-[#f2ece1] hover:bg-[#17243c]"
+        data-paper="subA"
+      >
+        Sub-Paper A: Hadronic Mass
+      </button>
+      <button 
+        type="button" 
+        class="reader-tab px-4 py-2 rounded font-mono text-xs tracking-[0.06em] uppercase transition-all text-[#9ba8bf] hover:text-[#f2ece1] hover:bg-[#17243c]"
+        data-paper="subB"
+      >
+        Sub-Paper B: Cosmology
+      </button>
+      <button 
+        type="button" 
+        class="reader-tab px-4 py-2 rounded font-mono text-xs tracking-[0.06em] uppercase transition-all text-[#9ba8bf] hover:text-[#f2ece1] hover:bg-[#17243c]"
+        data-paper="subC"
+      >
+        Sub-Paper C: Quantum Topology
+      </button>
+    </div>
+
+    <!-- DYNAMIC READER BODY WELL -->
+    <div id="readerBody" class="p-6 rounded bg-[#0a101d] border border-[#21304d] space-y-6 text-sm text-[#f2ece1] leading-relaxed">
+      <!-- Populated dynamically via JS -->
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CLIENT SCRIPT TO POWER MANUSCRIPT READING & KATEX MATH -->
+<script is:inline>
+  document.addEventListener("DOMContentLoaded", function () {
+    
+    const MANUSCRIPTS = [
+      {
+        id: 'paper1',
+        tag: 'Paper 1 · Foundations',
+        file: 'paper-1-substrate-mechanics.pdf',
+        title: 'Substrate Mechanics & Continuum Ontology: A Unified Framework',
+        author: 'Hollis Roberts · Temporal Decoupling Research Group',
+        abstract: 'Standard formulations of theoretical physics operate within a single local observational slice, giving rise to non-local quantum wavefunction collapse, subatomic mass gap origins, and the 5σ Hubble tension. This foundational paper establishes the Dual-Frame Postulate, decoupling reality into the static 3D Timeless Sea ($P_0 = 6.022\\times 10^{34}\\text{ Pa}$) and the advancing 4D Timeline Hypersurface ($\\Sigma$) sweeping at $c = \\sqrt{P_0/\\rho_0}$. From first-principles FCC close-packing, boundary pressure loss, and 24-octant stacking stiffness, we derive $M = 1.0442$ and demonstrate how it governs both hadronic masses and intergalactic Hubble refraction.',
+        formulae: `$$c = \\sqrt{\\frac{P_0}{\\rho_0}} \\approx 2.9979 \\times 10^8\\text{ m/s}, \\qquad \\frac{D\\mathbf{u}}{Dt} = -\\frac{1}{\\rho_0}\\nabla P - \\frac{1}{m}\\nabla Q$$
+$$M \\equiv \\left(\\frac{4}{3}\\right)^{1/3}\\bigl[1 - f(\\theta_C)\\bigr]\\bigl[1 + 3g(n)\\bigr] = 1.0442, \\qquad \\theta = \\frac{4GM}{c^2 b}$$`,
+        fullSections: [
+          { h: '1. The Dual-Frame Postulate', p: 'Reality separates into the 3rd-Person Absolute Substrate Frame (the Timeless Sea, TSC, $\\rho_0 = 6.7\\times 10^{17}\\text{ kg/m}^3, P_0 = 6.022\\times 10^{34}\\text{ Pa}$) containing stationary zero-charge vortex filaments, and the 1st-Person Observer Frame riding on the advancing 4D membrane $\\Sigma$ at $c = 2.9979\\times 10^8\\text{ m/s}$.' },
+          { h: '2. Emergent Gravitation & Weak-Field Lensing', p: 'Massive aggregates displace continuum volume, establishing scalar pressure deficits ($\\nabla^2 P_r = 4\\pi G \\rho_0 \\rho_m$). Surrounding pressure pushes inward symmetrically ($\\mathbf{g} = -\\frac{1}{\\rho_0}\\nabla P_r$), explaining CERN ALPHA-g\'s observation of antihydrogen falling downward at $1.00 \\pm 0.13g$ and reproducing Eddington solar deflection $\\theta = 1.7512\'\'$.' },
+          { h: '3. First-Principles Master-Lock Derivation', p: 'Combining the FCC close-packing volume ratio $(4/3)^{1/3} = 1.100642$, boundary pressure loss $f(\\theta_C) = 0.0564$, and 24-octant stacking stiffness $1 + 3g(n) = 1.0055$ yields $M = 1.0442$ with zero arbitrary tuning.' }
+        ]
+      },
+      {
+        id: 'subA',
+        tag: 'Sub-Paper A · Hadronic Mass',
+        file: 'sub-paper-a-hadronic-mass.pdf',
+        title: 'Quantum Hydrodynamics of Hadronic Mass Synthesis & Lepton Immunity',
+        author: 'Hollis Roberts · Temporal Decoupling Research Group',
+        abstract: 'Formulates subatomic rest masses directly as mechanical cavitation enthalpy against ambient hydrostatic pressure $P_0 = 6.022\\times 10^{34}\\text{ Pa}$ without Higgs Yukawa couplings. Establishes $\\alpha \\approx 1/137.036$ as a unit-homogeneous acoustic impedance ratio scaled by the Compton healing length $\\xi = 0.2103\\text{ fm}$, proves a 0.02% convergence between microscopic locus drag ($887.99\\text{ MeV}$) and macroscopic cavity enthalpy ($887.82\\text{ MeV}$), derives Lepton Immunity ($V_{\\text{bulk}} = 0 \\to M_e = 0.511\\text{ MeV}$), and computes the $+0.268\\%$ neutron core strain yielding $\\Delta M = +1.293\\text{ MeV}$.',
+        formulae: `$$\\alpha = \\frac{Z_{\\text{surface}}}{Z_{\\text{bulk}} \\cdot \\xi} \\approx \\frac{1}{137.036}, \\qquad 2E_{\\text{kin}} + E_{\\text{pressure}} = 0$$
+$$M_p = (8.99 + 888.00 + 1.56) \\times 1.0442 = 938.27\\text{ MeV}, \\qquad \\Delta M = M_n - M_p = +1.293\\text{ MeV}$$`,
+        fullSections: [
+          { h: '1. Acoustic Impedance Coupling & Unit Homogeneity', p: 'Dividing 2D surface impedance $Z_{\\text{surface}}$ by 3D bulk impedance $Z_{\\text{bulk}}$ leaves a residual dimension of length. Scaling by Compton length $\\xi = \\hbar/(M_p c) = 0.2103\\text{ fm}$ yields the dimensionless coupling $\\alpha \\approx 1/137.036$ and locus work $E_{\\text{locus}} = \\mu_0/\\alpha = 296.00\\text{ MeV}$ ($888.00\\text{ MeV}$ for a 3-locus baryon).' },
+          { h: '2. Dual-Path Enthalpy Proof & Lepton Immunity', p: 'Macroscopic cavity work $P_0 V_{\\text{core}} = 936.45\\text{ MeV}$ ($R = 0.841\\text{ fm}$) unscaled by $M = 1.0442$ minus bare seeds ($8.99\\text{ MeV}$) yields $887.82\\text{ MeV}$—agreeing with Path A to 0.02%. Class 2 electrons ($L_c = 1$) form shallow 2D surface creases with $V_{\\text{bulk}} = 0$, incurring zero bulk drag and resting at $M_e = 0.4895 \\times 1.0442 = 0.511\\text{ MeV}$.' },
+          { h: '3. Neutron-Proton Splitting & Falsifiable Signatures', p: 'Down-for-Up substitution ($+2.51\\text{ MeV}$) induces a $+0.268\\%$ volume strain, relaxing bulk drag by $-1.10\\text{ MeV}$ ($U_{\\text{drag}} \\propto V^{-0.463}$) and reproducing $M_n = 939.56\\text{ MeV}$.' }
+        ]
+      },
+      {
+        id: 'subB',
+        tag: 'Sub-Paper B · Cosmology',
+        file: 'sub-paper-b-cosmology.pdf',
+        title: 'Cosmological Line-of-Sight Refraction & The Multi-Tier Hubble Tension',
+        author: 'Hollis Roberts · Temporal Decoupling Research Group',
+        abstract: 'Provides a first-principles resolution to the 5σ Hubble tension via Double-Prism Causal Refraction and density-dependent proper time accumulation $T(\\rho) = \\beta \\rho^{0.044}$. Proves that inside uniform Phase D galactic potential wells (such as NGC 4258), intra-galactic refraction vanishes ($\\Delta\\mu \\le 0.018\\text{ mag}$ across megamasers, Cepheids, and TRGB stars). Across intergalactic scales, $M = 1.0442$ steps local expansion ($73.04\\text{ km/s/Mpc}$) down through Phase C filaments ($69.95\\text{ km/s/Mpc}$) to Phase B voids ($66.99\\text{ km/s/Mpc}$) while restoring $+9.03\\%$ early-universe proper time for JWST $z > 10$ galaxies.',
+        formulae: `$$T(\\rho) = \\beta \\rho^{0.044}, \\qquad \\Gamma(\\rho) + \\Delta\\lambda = 1.0442$$
+$$H_{\\text{Tier 2}} = \\frac{H_{\\text{Local}}}{M} = 69.95\\text{ km/s/Mpc}, \\qquad H_{\\text{Tier 3}} = \\frac{H_{\\text{Local}}}{M^2} = 66.99\\text{ km/s/Mpc}$$`,
+        fullSections: [
+          { h: '1. NGC 4258 Intra-Galactic Potential Well Stability', p: 'Within NGC 4258\'s homogeneous Phase D well, geometric water megamasers ($\\mu_0 = 29.397$), disk Cepheids ($\\mu_0 = 29.398$), and outer halo TRGB stars ($\\mu_0 = 29.380$) agree to $\\Delta\\mu \\le 0.018\\text{ mag}$, ruling out spurious internal discontinuities.' },
+          { h: '2. 14-Survey Comparative Audit', p: 'Across megaparsec sightlines, 14 independent surveys cluster on three predicted tiers: Tier 1 local wells ($73.04\\text{ km/s/Mpc}$), Tier 2 filaments (Freedman TRGB $69.80$, TDCOSMO $69.90$) at $69.95\\text{ km/s/Mpc}$, and Tier 3 voids (Planck $67.40$, DESI $67.70$) at $66.99\\text{ km/s/Mpc}$.' },
+          { h: '3. Resolving the JWST High-Redshift Paradox', p: 'In low-density primordial Phase B/C environments ($\\Gamma \\to 0$), clocks accumulate physical proper time $M^2 = 1.0903$ ($+9.03\\%$) faster, allowing massive $z > 10$ galaxies to assemble under standard star-formation efficiencies.' }
+        ]
+      },
+      {
+        id: 'subC',
+        tag: 'Sub-Paper C · Quantum Topology',
+        file: 'sub-paper-c-quantum-topology.pdf',
+        title: 'Topological Flow-Tubes, Neutrino Glitch Mechanics, & L2 Space Protocols',
+        author: 'Temporal Decoupling Framework Collaboration',
+        abstract: 'Replaces abstract Hilbert-space wavefunction collapse with continuous 3D Open Vector Flow-Tubes governed by Madelung hydrodynamics ($\\mathbf{u}_{\\text{flow}} = (\\hbar/m)\\nabla S, \\nabla\\cdot\\mathbf{J}_{\\text{flow}} = 0$). Derives 720° spinor geometry from two-locus Entry-Exit ($+e/-e$) mirror sampling, models pair annihilation as hydrostatic cavity collapse under $P_0$, classifies neutrinos as sub-gap 90° frame-rate jump glitches across $L_c = 1, 2, 3$ interfaces, and proposes a Sun-Earth L2 space protocol predicting a $\\ge 250\\times$ qubit coherence extension.',
+        formulae: `$$\\Psi_{\\text{entangled}}(\\mathbf{r}_A, \\mathbf{r}_B) = \\oint_{\\text{tube}} \\mathbf{u}_{\\text{flow}} \\cdot d\\mathbf{s} = C_{\\text{conserved}}, \\qquad \\frac{1}{T_2} = \\frac{1}{T_{2,0}} + \\kappa|\\nabla P_{\\text{local}}|^2$$
+$$\\text{Coherence Ratio} \\equiv \\frac{T_2(\\text{L2})}{T_2(\\text{Earth})} \\ge 250\\times \\quad (\\text{Falsified if } < 50\\times)$$`,
+        fullSections: [
+          { h: '1. Entry-Exit Mirror Loci & 720° Spinor Topology', p: 'A single worldline intersects $\\Sigma$ at an Entry locus (Electron, $-1e$) and Exit locus (Positron, $+1e$). Traversing both loci requires $2 \\times 360^\\circ = 720^\\circ$ rotation, while contact collapses the 3D crease into two $511\\text{ keV}$ surface gamma-ray ripples.' },
+          { h: '2. Chronometric Neutrinos & 90° Frame-Rate Glitches', p: 'Operating below the $\\mu_0 = 2.16\\text{ MeV}$ mass gap floor ($r \\to 0, q = 0$), neutrinos act as 90° sampling-rate glitches reconciling Phase D/C/B boundaries: $\\nu_e$ ($L_c = 1$), $\\nu_m$ ($L_c = 2$), $\\nu_t$ ($L_c = 3$).' },
+          { h: '3. Sun-Earth L2 Space Test Protocol', p: 'At Sun-Earth L2 ($\\nabla P = 0$), chronometric friction vanishes ($\\Gamma_{\\text{env}} \\to 0$), predicting a $\\ge 250\\times$ $T_2$ qubit coherence boost and frozen neutrino flavor conversions.' }
+        ]
+      }
+    ];
+
+    let activePaperId = 'paper1';
+
+    function renderReader(paperId) {
+      activePaperId = paperId;
+      const m = MANUSCRIPTS.find(item => item.id === paperId) || MANUSCRIPTS;
+      const heading = document.getElementById('readerHeading');
+      const body = document.getElementById('readerBody');
+      const tabs = document.querySelectorAll('.reader-tab');
+
+      // Update Active Tab Styling
+      tabs.forEach(tab => {
+        const isActive = tab.dataset.paper === paperId;
+        tab.className = `reader-tab px-4 py-2 rounded font-mono text-xs tracking-[0.06em] uppercase transition-all ${
+          isActive 
+            ? 'bg-[#dfaa5b]/15 text-[#dfaa5b] shadow-[inset_0_-2px_0_#dfaa5b]' 
+            : 'text-[#9ba8bf] hover:text-[#f2ece1] hover:bg-[#17243c]'
+        }`;
+      });
+
+      if (heading) heading.textContent = m.title;
+
+      if (body) {
+        body.innerHTML = `
+          <div class="flex flex-wrap justify-between items-center gap-2 pb-3 border-b border-[#21304d] font-mono text-xs">
+            <span class="text-[#dfaa5b]">${m.author}</span>
+            <span class="text-[#7cc4e8]">Archive: /papers/${m.file} · DOI: 10.5281/zenodo.21497378</span>
+          </div>
+
+          <!-- ABSTRACT -->
+          <div class="space-y-1">
+            <h4 class="font-mono text-xs text-[#7cc4e8] uppercase tracking-[0.06em]">Abstract</h4>
+            <p class="text-[#f2ece1] leading-relaxed">${m.abstract}</p>
+          </div>
+
+          <!-- KEY DERIVED FORMULAE -->
+          <div class="p-4 rounded bg-[#0e1626] border border-[#21304d] space-y-2">
+            <h4 class="font-mono text-xs text-[#dfaa5b] uppercase tracking-[0.06em]">Key Derived Formulae</h4>
+            <div class="overflow-x-auto text-center py-2">${m.formulae}</div>
+          </div>
+
+          <!-- FULL SECTIONS -->
+          <div class="space-y-4 pt-2">
+            <h4 class="font-mono text-xs text-[#7cc4e8] uppercase tracking-[0.06em]">Full Monograph Sections</h4>
+            ${m.fullSections.map(sec => `
+              <div class="space-y-1">
+                <h5 class="font-serif text-lg font-medium text-[#dfaa5b]">${sec.h}</h5>
+                <p class="text-[#9ba8bf] text-xs leading-relaxed">${sec.p}</p>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        // Re-trigger KaTeX Auto-Render on updated content
+        if (typeof renderMathInElement === 'function') {
+          renderMathInElement(body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false },
+              { left: '\\(', right: '\\)', display: false },
+              { left: '\\[', right: '\\]', display: true }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+    }
+
+    // Attach Click Events to Tabs
+    document.querySelectorAll('.reader-tab').forEach(tab => {
+      tab.addEventListener('click', function () {
+        renderReader(this.dataset.paper);
+      });
+    });
+
+    // Handle Text Export Download
+    document.getElementById('btnExportText')?.addEventListener('click', function () {
+      const m = MANUSCRIPTS.find(item => item.id === activePaperId) || MANUSCRIPTS;
+      const txt = [
+        m.title,
+        m.author,
+        'Archive File: ' + m.file,
+        'DOI: 10.5281/zenodo.21497378',
+        '='.repeat(60),
+        'ABSTRACT:',
+        m.abstract,
+        '',
+        'KEY SECTIONS:',
+        ...m.fullSections.map(s => `${s.h}\n${s.p}\n`)
+      ].join('\n');
+
+      const blob = new Blob([txt], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = m.file.replace('.pdf', '-monograph-summary.txt');
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    // Initial Render
+    renderReader('paper1');
+  });
+</script>
+
+  <!-- FEATURED BREAKTHROUGH CARDS -->
+  <section class="py-16 bg-slate-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="text-xs font-mono uppercase tracking-widest text-cyan-400 font-semibold">Interactive Suite</h2>
+        <p class="text-2xl sm:text-3xl font-bold text-slate-100 mt-2">Featured Physical Derivations</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Card 1: Proton Model -->
+        <div class="p-8 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 hover:border-cyan-500/40 transition-all flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-xs font-mono text-cyan-400">
+              Class 1 Baryon Architecture
+            </div>
+            <h3 class="text-2xl font-bold text-slate-100">Hadronic Mass Synthesis</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Derives the exact rest mass of the proton {String.raw`\(938.27\text{ MeV}\)`} from bare constituent seeds {String.raw`\(8.99\text{ MeV}\)`}, 3D bulk cavitation drag {String.raw`\(888.00\text{ MeV}\)`}, and Coulomb strain, bounded by the Master-Lock Identity {String.raw`\(M = 1.0442\)`}.
+            </p>
+          </div>
+          <div class="pt-6 mt-6 border-t border-slate-800/80 flex items-center justify-between">
+            <span class="font-mono text-xs text-slate-400">{String.raw`\(M_p = 938.27\text{ MeV}\)`}</span>
+            <a href="/particles/proton" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-1">
+              Launch Proton Visualizer →
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 2: Hubble Refraction -->
+        <div class="p-8 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 hover:border-cyan-500/40 transition-all flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-xs font-mono text-blue-400">
+              Cosmology & Hubble Tension
+            </div>
+            <h3 class="text-2xl font-bold text-slate-100">Double-Prism Refraction</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Resolves the {String.raw`\(5\sigma\)`} Hubble tension by calculating how light traversing Phase D, Phase C, and Phase B steps the expansion rate down {String.raw`\(73.04 \to 69.95 \to 66.99\text{ km/s/Mpc}\)`} via the line-of-sight refractive index {String.raw`\(M = 1.0442\)`}.
+            </p>
+          </div>
+          <div class="pt-6 mt-6 border-t border-slate-800/80 flex items-center justify-between">
+            <span class="font-mono text-xs text-slate-400">{String.raw`\(H_0: 73.04 \to 66.99\text{ km/s/Mpc}\)`}</span>
+            <a href="/visual-models/hubble-refraction" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-1">
+              Launch Refraction Calculator →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

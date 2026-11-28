@@ -1,0 +1,599 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout 
+  title="Flow-Tube Emergence & Entanglement Topology | Substrate Mechanics"
+  description="Interactive dual-dial particle topology and flowline entanglement simulator, plotting Entry/Exit conjugate loci and open vector continuity."
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+    
+    <!-- PAGE HEADER -->
+    <div class="max-w-3xl space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-xs font-mono text-cyan-400">
+        Dual-Dial Topology · Entry / Exit Conjugate Mapping
+      </div>
+      <h1 class="text-4xl font-extrabold tracking-tight text-slate-100 sm:text-5xl">
+        Flow-Tube Emergence & Entanglement Topology
+      </h1>
+      <p class="text-slate-300 text-sm sm:text-base leading-relaxed font-light">
+        Particles are not point-like billiard balls. They represent swept motion-blur loci created when the forward-moving 4D timeline membrane (&Sigma;) intersects continuous 3D vector vortex filaments in the static Timeless Sea. Align <strong>Intersection Depth</strong> (mass resistance) and <strong>Intersection Tilt</strong> (charge projection) to observe Entry/Exit conjugate mirrors.
+      </p>
+    </div>
+
+    <!-- MAIN LAB STACK (2 COLUMNS ON LG) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <!-- DIALS & CONTROLS PANEL (5 COLS) -->
+      <div class="lg:col-span-5 p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-6">
+        <h2 class="text-lg font-bold text-slate-100 border-b border-slate-800 pb-3 flex items-center justify-between">
+          <span>Topology Dials</span>
+          <span class="text-xs font-mono text-cyan-400">v11.0 Dual-Dial</span>
+        </h2>
+
+        <!-- DEPTH SLIDER -->
+        <div class="space-y-2">
+          <div class="flex justify-between text-xs font-mono">
+            <span class="text-slate-300">Intersection Depth (Mass / Resistance)</span>
+            <span id="depthValue" class="text-cyan-400 font-bold">20</span>
+          </div>
+          <input 
+            type="range" 
+            id="depthSlider" 
+            min="0" 
+            max="100" 
+            value="20" 
+            class="w-full accent-cyan-500 cursor-pointer"
+          />
+          <div class="flex justify-between text-[11px] font-mono text-slate-400">
+            <span>0° (Photon Limit)</span>
+            <span>90° (Proton Deep)</span>
+          </div>
+        </div>
+
+        <!-- TILT SLIDER -->
+        <div class="space-y-2">
+          <div class="flex justify-between text-xs font-mono">
+            <span class="text-slate-300">Intersection Tilt (Charge / Vortex)</span>
+            <span id="tiltValue" class="text-cyan-400 font-bold">-20°</span>
+          </div>
+          <input 
+            type="range" 
+            id="tiltSlider" 
+            min="-45" 
+            max="45" 
+            value="-20" 
+            class="w-full accent-cyan-500 cursor-pointer"
+          />
+          <div class="flex justify-between text-[11px] font-mono text-slate-400">
+            <span>−45° (Neg)</span>
+            <span>0° (Neutral)</span>
+            <span>+45° (Pos)</span>
+          </div>
+        </div>
+
+        <!-- 45-DEGREE STABILITY LOCK BANNER -->
+        <div id="lockBanner" class="hidden p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-mono space-y-1">
+          <div class="font-bold flex items-center gap-1.5">
+            <span>🔒 45° Stability Lock Active</span>
+          </div>
+          <p class="text-[11px] text-amber-200/80 leading-normal">
+            Symmetric vortices cancel net electric field. Dark Matter Phase C threshold configuration.
+          </p>
+        </div>
+
+        <!-- LIVE READOUT WELL -->
+        <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+          <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Live Locus Readout</span>
+          <div id="simReadout" class="text-xs font-mono text-cyan-300 font-medium">
+            Depth: 20 · Tilt: −20° · Class 2 Shallow / Intermediate
+          </div>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="space-y-2 pt-2">
+          <button 
+            type="button" 
+            id="buildBtn" 
+            class="w-full py-2.5 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition-all shadow-md shadow-cyan-500/20"
+          >
+            + Build & Plot Pair (Matter + Antimatter)
+          </button>
+          <button 
+            type="button" 
+            id="clearBtn" 
+            class="w-full py-2 px-4 rounded-xl bg-slate-950 border border-slate-800 hover:border-red-500/50 text-slate-300 hover:text-red-400 font-semibold text-xs transition-all"
+          >
+            Clear Topology Map
+          </button>
+        </div>
+
+        <!-- CANONICAL PRESETS -->
+        <div class="pt-4 border-t border-slate-800 space-y-3">
+          <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Canonical Presets</span>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" class="preset-btn px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 hover:border-cyan-500/50 text-xs font-mono text-slate-300 hover:text-cyan-300 transition-all text-left" data-depth="20" data-tilt="-45" data-name="Electron">
+              Electron (-e)
+            </button>
+            <button type="button" class="preset-btn px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 hover:border-cyan-500/50 text-xs font-mono text-slate-300 hover:text-cyan-300 transition-all text-left" data-depth="20" data-tilt="45" data-name="Positron">
+              Positron (+e)
+            </button>
+            <button type="button" class="preset-btn px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 hover:border-cyan-500/50 text-xs font-mono text-slate-300 hover:text-cyan-300 transition-all text-left" data-depth="90" data-tilt="-315" data-name="Proton">
+              Proton (uud)
+            </button>
+            <button type="button" class="preset-btn px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 hover:border-cyan-500/50 text-xs font-mono text-slate-300 hover:text-cyan-300 transition-all text-left" data-depth="50" data-tilt="45" data-name="Dark Matter">
+              Dark Matter
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CANVAS TOPOLOGY MAP (7 COLS) -->
+      <div class="lg:col-span-7 p-6 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col justify-between space-y-4">
+        <div>
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+            <div>
+              <span class="text-[10px] font-mono text-slate-400 uppercase tracking-wider block">Topological Coordinate Plane</span>
+              <h3 class="text-base font-bold text-slate-100">Entry / Exit Locus Conjugate Map</h3>
+            </div>
+            <div class="flex items-center gap-3 text-xs font-mono">
+              <span class="flex items-center gap-1.5 text-amber-400">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Matter (Entry)
+              </span>
+              <span class="flex items-center gap-1.5 text-rose-400">
+                <span class="w-2.5 h-2.5 rounded-full border-2 border-rose-400"></span> Antimatter (Exit)
+              </span>
+            </div>
+          </div>
+
+          <!-- CANVAS CONTAINER -->
+          <div class="relative w-full aspect-[16/10] bg-slate-950 rounded-xl border border-slate-800/80 overflow-hidden">
+            <canvas id="particleMap" class="w-full h-full block"></canvas>
+          </div>
+
+          <div id="mapEmptyNote" class="mt-3 text-xs text-slate-400 text-center font-mono">
+            Map awaiting initial build — select a preset or dial custom coordinates to plot conjugate Entry/Exit pairs.
+          </div>
+        </div>
+
+        <!-- PLOTTED ROSTER TABLE -->
+        <div id="particleRoster" class="hidden p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+          <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block">Plotted Conjugate Pairs</span>
+          <div id="rosterItems" class="text-xs font-mono text-slate-300 leading-relaxed overflow-x-auto whitespace-pre-wrap"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ENTANGLEMENT MIRROR VIEW PANEL -->
+    <div class="p-8 rounded-2xl bg-slate-900 border border-slate-800 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+        <div>
+          <span class="text-xs font-mono text-cyan-400 uppercase tracking-widest">Open Vector Flow-Tube Continuity</span>
+          <h2 class="text-2xl font-bold text-slate-100">Entanglement: The Mirror View</h2>
+        </div>
+        <div id="entStateBadge" class="inline-flex px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-xs font-mono text-cyan-400">
+          State: Unbroken Flowline
+        </div>
+      </div>
+
+      <p class="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-4xl font-light">
+        Prior to measurement, the 3D flowline connecting Observer A and Observer B is continuous (<code class="text-cyan-300 font-mono">&nabla; &middot; J_flow = 0</code>). Intersecting the flowline introduces a sampling crease on the sweeping 4D timeline membrane (&Sigma;), resolving the Entry and Exit loci as complementary geometric mirrors (<code class="text-cyan-300 font-mono">S_exit = &minus;S_entry</code>) without requiring superluminal signaling.
+      </p>
+
+      <!-- ENTANGLEMENT CANVAS -->
+      <div class="relative w-full h-56 bg-slate-950 rounded-xl border border-slate-800 overflow-hidden">
+        <canvas id="entanglementCanvas" class="w-full h-full block"></canvas>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+        <button 
+          type="button" 
+          id="measureBtn" 
+          class="px-6 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition-all shadow-md shadow-cyan-500/20 flex items-center gap-2"
+        >
+          <span>✂️</span>
+          <span id="measureBtnLabel">Intersect Flowline (Measure)</span>
+        </button>
+        <span id="entExplain" class="text-xs font-mono text-slate-400">
+          Continuous topological channel: phase correlation conserved naturally without action-at-a-distance.
+        </span>
+      </div>
+    </div>
+
+    <!-- THEORETICAL FOUNDATIONS SECTION -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
+        <div class="text-xs font-mono text-cyan-400 uppercase">Static Axis Postulate</div>
+        <h3 class="text-lg font-bold text-slate-100">Stationary Worldlines</h3>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Worldlines do not move through space. They are static 3D vortex anchors sampled sequentially as the 4D timeline membrane sweeps forward at speed c.
+        </p>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
+        <div class="text-xs font-mono text-cyan-400 uppercase">Entry-Exit Mirror</div>
+        <h3 class="text-lg font-bold text-slate-100">Charge Projection</h3>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Entry loci sample clockwise rotation (-e, Matter), while Exit loci sample counter-clockwise rotation (+e, Antimatter) across the same unbroken flowline.
+        </p>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
+        <div class="text-xs font-mono text-cyan-400 uppercase">Topological Continuity</div>
+        <h3 class="text-lg font-bold text-slate-100">Zero Mid-Line Charge</h3>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Internal flow-tubes carry zero net charge (q_mid = 0). Charge manifests exclusively where worldline endpoints pierce the observer timeline.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</BaseLayout>
+
+<script>
+  // APP STATE
+  const state = {
+    depth: 20,
+    tilt: -20,
+    placedParticles: [
+      { depth: 20, tilt: -20, label: 'Electron (M-1)', isAnti: false },
+      { depth: 20, tilt: 20, label: 'Positron (A-1)', isAnti: true }
+    ],
+    entState: 'superposition', // 'superposition', 'measuring', 'measured'
+    entProgress: 0
+  };
+
+  let entTimer: any = null;
+
+  // DOM ELEMENTS
+  const depthSlider = document.getElementById('depthSlider') as HTMLInputElement;
+  const tiltSlider = document.getElementById('tiltSlider') as HTMLInputElement;
+  const depthValue = document.getElementById('depthValue');
+  const tiltValue = document.getElementById('tiltValue');
+  const lockBanner = document.getElementById('lockBanner');
+  const simReadout = document.getElementById('simReadout');
+  const buildBtn = document.getElementById('buildBtn');
+  const clearBtn = document.getElementById('clearBtn');
+  const mapEmptyNote = document.getElementById('mapEmptyNote');
+  const particleRoster = document.getElementById('particleRoster');
+  const rosterItems = document.getElementById('rosterItems');
+  const measureBtn = document.getElementById('measureBtn');
+  const measureBtnLabel = document.getElementById('measureBtnLabel');
+  const entStateBadge = document.getElementById('entStateBadge');
+  const entExplain = document.getElementById('entExplain');
+
+  // UPDATE DIALS PREVIEW
+  function updateDials() {
+    state.depth = parseInt(depthSlider.value, 10);
+    state.tilt = parseInt(tiltSlider.value, 10);
+
+    if (depthValue) depthValue.textContent = String(state.depth);
+    if (tiltValue) tiltValue.textContent = `${state.tilt > 0 ? '+' : ''}${state.tilt}°`;
+
+    const isLocked = Math.abs(state.tilt) === 45;
+    if (lockBanner) {
+      if (isLocked) lockBanner.classList.remove('hidden');
+      else lockBanner.classList.add('hidden');
+    }
+
+    if (simReadout) {
+      let cls = 'Class 2 Shallow / Intermediate';
+      if (state.depth === 0) cls = 'Class 3 Surface Wave (Photon Limit, Lc = 0)';
+      else if (state.depth >= 70) cls = 'Class 1 Deep 3-Layer Anchor (Hadron, Lc = 3)';
+      else if (isLocked) cls = '45° Phase C Vortex Cancellation (Dark Matter)';
+      simReadout.textContent = `Depth: ${state.depth} · Tilt: ${state.tilt > 0 ? '+' : ''}${state.tilt}° · ${cls}`;
+    }
+  }
+
+  depthSlider?.addEventListener('input', updateDials);
+  tiltSlider?.addEventListener('input', updateDials);
+
+  // PRESETS
+  document.querySelectorAll('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      const el = e.currentTarget as HTMLElement;
+      const d = parseInt(el.dataset.depth || '20', 10);
+      const t = parseInt(el.dataset.tilt || '-20', 10);
+      const name = el.dataset.name || 'Pair';
+
+      depthSlider.value = String(d);
+      tiltSlider.value = String(t);
+      updateDials();
+
+      const idx = Math.floor(state.placedParticles.length / 2) + 1;
+      state.placedParticles.push({ depth: d, tilt: t, label: `${name} (M-${idx})`, isAnti: false });
+      state.placedParticles.push({ depth: d, tilt: -t, label: `Anti-${name} (A-${idx})`, isAnti: true });
+      drawParticleMap();
+      updateRoster();
+    });
+  });
+
+  // BUILD & CLEAR PAIRS
+  buildBtn?.addEventListener('click', () => {
+    const idx = Math.floor(state.placedParticles.length / 2) + 1;
+    state.placedParticles.push({ depth: state.depth, tilt: state.tilt, label: `Matter-${idx}`, isAnti: false });
+    state.placedParticles.push({ depth: state.depth, tilt: -state.tilt, label: `Antimatter-${idx}`, isAnti: true });
+    drawParticleMap();
+    updateRoster();
+  });
+
+  clearBtn?.addEventListener('click', () => {
+    state.placedParticles = [];
+    drawParticleMap();
+    updateRoster();
+  });
+
+  function updateRoster() {
+    if (!mapEmptyNote || !particleRoster || !rosterItems) return;
+    if (state.placedParticles.length === 0) {
+      mapEmptyNote.classList.remove('hidden');
+      particleRoster.classList.add('hidden');
+      rosterItems.textContent = '';
+    } else {
+      mapEmptyNote.classList.add('hidden');
+      particleRoster.classList.remove('hidden');
+      const pairs: string[] = [];
+      for (let i = 0; i < state.placedParticles.length; i += 2) {
+        const m = state.placedParticles[i];
+        const a = state.placedParticles[i + 1];
+        if (m && a) {
+          pairs.push(`${m.label} [Depth=${m.depth}, Tilt=${m.tilt}°] ↔ ${a.label} [Depth=${a.depth}, Tilt=${a.tilt}°]`);
+        }
+      }
+      rosterItems.textContent = pairs.join('\n');
+    }
+  }
+
+  // CANVAS RESIZER HELPER
+  function setupCanvas(id: string) {
+    const canvas = document.getElementById(id) as HTMLCanvasElement;
+    if (!canvas) return null;
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(300, rect.width || 640);
+    const h = Math.max(180, rect.height || 400);
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    const ctx = canvas.getContext('2d');
+    if (ctx) ctx.scale(dpr, dpr);
+    return { ctx, w, h };
+  }
+
+  // DRAW PARTICLE TOPOLOGY MAP
+  function drawParticleMap() {
+    const setup = setupCanvas('particleMap');
+    if (!setup || !setup.ctx) return;
+    const { ctx, w, h } = setup;
+
+    ctx.fillStyle = '#020617';
+    ctx.fillRect(0, 0, w, h);
+
+    // Grid lines
+    ctx.strokeStyle = '#1e293b';
+    ctx.lineWidth = 1;
+    for (let x = 40; x < w; x += 40) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+    }
+    for (let y = 40; y < h; y += 40) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+    }
+
+    const padX = 36;
+    const padY = 28;
+    const plotW = w - padX * 2;
+    const plotH = h - padY * 2;
+
+    // 45° Lock dash boundaries
+    ctx.strokeStyle = '#f59e0b';
+    ctx.lineWidth = 1;
+    ctx.setLineDash();
+    ctx.beginPath(); ctx.moveTo(padX, padY); ctx.lineTo(padX, h - padY); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(w - padX, padY); ctx.lineTo(w - padX, h - padY); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Axes
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(w / 2, padY); ctx.lineTo(w / 2, h - padY); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(padX, h - padY); ctx.lineTo(w - padX, h - padY); ctx.stroke();
+
+    // Axis Labels
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '10px monospace';
+    ctx.fillText('DEPTH (MASS / RESISTANCE)', padX + 8, padY + 12);
+    ctx.fillText('−45° LOCK', padX + 4, h - 8);
+    ctx.fillText('0° NEUTRAL', w / 2 - 30, h - 8);
+    ctx.fillText('+45° LOCK', w - padX - 60, h - 8);
+
+    // Plot Pairs & Dashed Connectors
+    const list = state.placedParticles;
+    for (let i = 0; i < list.length; i += 2) {
+      const m = list[i];
+      const a = list[i + 1];
+      if (m && a) {
+        const mx = (m.tilt / 45) * (plotW / 2) + (w / 2);
+        const my = (h - padY) - (m.depth / 100) * plotH;
+        const ax = (a.tilt / 45) * (plotW / 2) + (w / 2);
+        const ay = (h - padY) - (a.depth / 100) * plotH;
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 1;
+        ctx.setLineDash();
+        ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(ax, ay); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
+
+    list.forEach((p) => {
+      const x = (p.tilt / 45) * (plotW / 2) + (w / 2);
+      const y = (h - padY) - (p.depth / 100) * plotH;
+      if (p.isAnti) {
+        ctx.strokeStyle = '#f43f5e';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(x, y, 6, 0, Math.PI * 2); ctx.stroke();
+      } else {
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath(); ctx.arc(x, y, 6, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '10px monospace';
+      ctx.fillText(p.label, x + 8, y + 3);
+    });
+  }
+
+  // DRAW ENTANGLEMENT CANVAS
+  function drawEntanglementCanvas() {
+    const setup = setupCanvas('entanglementCanvas');
+    if (!setup || !setup.ctx) return;
+    const { ctx, w, h } = setup;
+
+    ctx.fillStyle = '#020617';
+    ctx.fillRect(0, 0, w, h);
+
+    const cy = h / 2;
+    const p1x = w * 0.22;
+    const p2x = w * 0.78;
+
+    // Draw background grid lines
+    ctx.strokeStyle = '#0f172a';
+    ctx.lineWidth = 1;
+    for (let y = 20; y < h; y += 20) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+    }
+
+    // Unbroken Vector Flowline
+    ctx.strokeStyle = state.entState === 'measured' ? '#334155' : '#06b6d4';
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(p1x, cy); ctx.lineTo(p2x, cy); ctx.stroke();
+
+    // Sine wave phase modulation along flowline
+    if (state.entState !== 'measured') {
+      ctx.strokeStyle = '#22d3ee';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      for (let x = p1x; x <= p2x; x += 2) {
+        const wave = Math.sin((x - p1x) * 0.08) * 12;
+        if (x === p1x) ctx.moveTo(x, cy + wave);
+        else ctx.lineTo(x, cy + wave);
+      }
+      ctx.stroke();
+    }
+
+    // Observer Nodes (Entry Locus & Exit Locus)
+    const drawNode = (cx: number, y: number, spinUp: boolean, tag: string) => {
+      ctx.fillStyle = '#0f172a';
+      ctx.strokeStyle = spinUp ? '#fbbf24' : '#f43f5e';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(cx, y, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      // Spin vector arrow
+      ctx.strokeStyle = spinUp ? '#fbbf24' : '#f43f5e';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      if (spinUp) {
+        ctx.moveTo(cx, y + 6); ctx.lineTo(cx, y - 6); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx - 4, y - 1); ctx.lineTo(cx, y - 6); ctx.lineTo(cx + 4, y - 1); ctx.stroke();
+      } else {
+        ctx.moveTo(cx, y - 6); ctx.lineTo(cx, y + 6); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx - 4, y + 1); ctx.lineTo(cx, y + 6); ctx.lineTo(cx + 4, y + 1); ctx.stroke();
+      }
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '11px monospace';
+      ctx.fillText(tag, cx - 28, y + 34);
+    };
+
+    const isMeasured = state.entState === 'measured';
+    drawNode(p1x, cy, true, isMeasured ? 'ENTRY (S+)' : 'LOCUS A');
+    drawNode(p2x, cy, !isMeasured, isMeasured ? 'EXIT (S−)' : 'LOCUS B');
+
+    // Cutting / Measuring Crease
+    if (state.entState === 'measuring') {
+      const lineX = p1x + state.entProgress * (p2x - p1x);
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 2.5;
+      ctx.setLineDash();
+      ctx.beginPath(); ctx.moveTo(lineX, 10); ctx.lineTo(lineX, h - 10); ctx.stroke();
+      ctx.setLineDash([]);
+    } else if (isMeasured) {
+      const cutX = (p1x + p2x) / 2;
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 2;
+      ctx.setLineDash();
+      ctx.beginPath(); ctx.moveTo(cutX, 16); ctx.lineTo(cutX, h - 16); ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#ef4444';
+      ctx.font = '11px monospace';
+      ctx.fillText('CREASE INTERSECT (Σ)', cutX - 60, 24);
+    }
+  }
+
+  // ENTANGLEMENT TOGGLE
+  function toggleEntanglement() {
+    if (entTimer) {
+      clearInterval(entTimer);
+      entTimer = null;
+    }
+
+    if (state.entState === 'superposition') {
+      state.entState = 'measuring';
+      state.entProgress = 0;
+      updateEntUI();
+      entTimer = setInterval(() => {
+        state.entProgress += 0.05;
+        drawEntanglementCanvas();
+        if (state.entProgress >= 1) {
+          clearInterval(entTimer);
+          entTimer = null;
+          state.entState = 'measured';
+          updateEntUI();
+          drawEntanglementCanvas();
+        }
+      }, 25);
+    } else {
+      state.entState = 'superposition';
+      state.entProgress = 0;
+      updateEntUI();
+      drawEntanglementCanvas();
+    }
+  }
+
+  function updateEntUI() {
+    if (!measureBtn || !measureBtnLabel || !entStateBadge || !entExplain) return;
+
+    if (state.entState === 'superposition') {
+      (measureBtn as HTMLButtonElement).disabled = false;
+      measureBtnLabel.textContent = 'Intersect Flowline (Measure)';
+      entStateBadge.textContent = 'State: Unbroken Flowline';
+      entStateBadge.className = 'inline-flex px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-xs font-mono text-cyan-400';
+      entExplain.textContent = 'Continuous topological channel: phase correlation conserved naturally without action-at-a-distance.';
+    } else if (state.entState === 'measuring') {
+      (measureBtn as HTMLButtonElement).disabled = true;
+      measureBtnLabel.textContent = 'Intersecting Hypersurface…';
+      entStateBadge.textContent = 'State: Sampling Crease';
+      entStateBadge.className = 'inline-flex px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-xs font-mono text-amber-400';
+    } else {
+      (measureBtn as HTMLButtonElement).disabled = false;
+      measureBtnLabel.textContent = 'Reset Flowline System';
+      entStateBadge.textContent = 'State: Mirror Opposite (S_exit = −S_entry)';
+      entStateBadge.className = 'inline-flex px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-xs font-mono text-emerald-400';
+      entExplain.textContent = 'Boundary condition fixed across the cut strand: Entry and Exit loci resolve as geometric mirror opposites.';
+    }
+  }
+
+  measureBtn?.addEventListener('click', toggleEntanglement);
+
+  // INITIAL RENDER & RESIZE LISTENERS
+  window.addEventListener('DOMContentLoaded', () => {
+    updateDials();
+    updateRoster();
+    drawParticleMap();
+    drawEntanglementCanvas();
+  });
+
+  window.addEventListener('resize', () => {
+    drawParticleMap();
+    drawEntanglementCanvas();
+  });
+</script>

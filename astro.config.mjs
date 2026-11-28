@@ -1,32 +1,15 @@
 import { defineConfig } from 'astro/config';
+import tailwind from '@astrojs/tailwind';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
-import remarkGfm from 'remark-gfm';
-import netlify from '@astrojs/netlify';
-import sitemap from '@astrojs/sitemap';
 
+// https://astro.build/config
 export default defineConfig({
-   site: 'https://temporaldecoupling.com',
-  output: 'static',
+  integrations: [
+    tailwind(),
+  ],
   markdown: {
-    remarkPlugins: [remarkMath, remarkGfm],
+    remarkPlugins: [remarkMath],
     rehypePlugins: [rehypeKatex],
   },
-  integrations: [
-    netlify(),
-    sitemap(),
-  ]
-   compressHTML: true,
-  build: {
-    inlineStylesheets: 'auto',
-  },
-  image: {
-    service: {
-      entrypoint: 'astro/assets/services/sharp',
-      config: {
-        limitInputPixels: false,
-      },
-    },
-  },
 });
-

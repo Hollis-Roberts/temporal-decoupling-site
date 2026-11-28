@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const classes = [
+  {
+    class: 'Class 1 • Baryons',
+    depth: 'L_c = 3 (Deep 3-Layer Anchors)',
+    desc: 'Deep topological anchors piercing Phase B (Void), Phase C (Threshold), and Phase D (Local Time). Incurs 888.00 MeV bulk cavitation drag.',
+    examples: [
+      { name: 'Proton (uud)', mass: '938.27 MeV', link: '/particles/proton' },
+      { name: 'Neutron (udd)', mass: '939.57 MeV', link: '/particles/proton' }
+    ]
+  },
+  {
+    class: 'Class 2 • Leptons',
+    depth: 'L_c = 1 (Shallow Surface Creases)',
+    desc: 'Shallow surface creases residing strictly in Phase D. Displaces zero 3D bulk volume (Lepton Immunity), incurring zero bulk drag.',
+    examples: [
+      { name: 'Electron (e-)', mass: '0.511 MeV', link: '/particles/leptons' },
+      { name: 'Positron (e+)', mass: '0.511 MeV', link: '/particles/leptons' }
+    ]
+  },
+  {
+    class: 'Class 3 • Photons',
+    depth: 'r = 0 (Massless Surface Waves)',
+    desc: '2D transverse surface boundary wave footprints propagating on the timeline membrane. Zero 3D depth volume.',
+    examples: [
+      { name: 'Gamma / Optical Photon', mass: '0.00 eV', link: '/particles/photons' }
+    ]
+  },
+  {
+    class: 'Class 4 • Neutrinos',
+    depth: 'Frame-Rate Jump Glitches',
+    desc: '90-degree frame-rate sampling jump glitches occurring across causal layer boundaries without crossing the Higgs axis.',
+    examples: [
+      { name: 'Electron Neutrino', mass: '< 0.8 eV', link: '/particles/neutrinos' }
+    ]
+  }
+];
+---
+
+<BaseLayout 
+  title="Particle Spectrum Taxonomy | Substrate Mechanics"
+  description="Subatomic particle spectrum taxonomy derived from causal layer depth (L_c), bulk cavitation drag, and Master-Lock scaling."
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="max-w-3xl mb-12 space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-xs font-mono text-cyan-400">
+        Spectrum Taxonomy
+      </div>
+      <h1 class="text-4xl font-extrabold tracking-tight text-slate-100">
+        The Subatomic Particle Spectrum
+      </h1>
+      <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+        Particles are not point-like billiard balls. They represent motion-blur manifestation loci created when the sweeping 4D timeline membrane intersects static topological worldline anchors in the Timeless Sea.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+      {classes.map((item) => (
+        <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <h2 class="text-lg font-bold text-slate-100">{item.class}</h2>
+            <span class="text-xs font-mono text-cyan-400">{item.depth}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">{item.desc}</p>
+          <div class="space-y-2 pt-2">
+            {item.examples.map((ex) => (
+              <a 
+                href={ex.link} 
+                class="flex items-center justify-between p-3 rounded-lg bg-slate-950 border border-slate-800/80 hover:border-cyan-500/40 transition-colors"
+              >
+                <span class="text-xs font-semibold text-slate-200">{ex.name}</span>
+                <span class="text-xs font-mono text-cyan-300">{ex.mass}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
