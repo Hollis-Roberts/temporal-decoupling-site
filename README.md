@@ -102,27 +102,30 @@ temporal-decoupling-site/
 │       └── substrate_verification.py     ← Zero-dependency Python verification script
 ├── src/
 │   ├── components/                       ← Modular UI & Visualizer Components
-│   │   ├── Header.astro
-│   │   ├── Footer.astro
-│   │   ├── MonographReader.astro         ← Inline Full Monograph Reader
-│   │   ├── HubbleExplorer.astro          ← Double-Prism Refraction Interactive Slider
-│   │   ├── L2CoherenceSim.astro          ← Sun-Earth L2 Qubit Coherence Simulator
-│   │   └── VerificationConsole.astro     ← Live Python Terminal Audit
 │   ├── layouts/
 │   │   └── BaseLayout.astro              ← Base HTML shell & KaTeX script loader
 │   └── pages/                            ← Primary Site Routes
-│       ├── index.astro                   ← Route: / (Home Page)
-│       ├── manuscripts.astro             ← Route: /manuscripts
-│       ├── particles.astro               ← Route: /particles
-│       ├── visual-models.astro           ← Route: /visual-models
-│       ├── verification.astro            ← Route: /verification
-│       ├── contact.astro                 ← Route: /contact
-│       └── thank-you.astro               ← Formspree submission confirmation
-├── .npmrc                                ← Node package peer-dependency configuration
-├── astro.config.mjs                      ← Astro 6 build configuration
-├── package.json                          ← Project dependencies & scripts
-├── tailwind.config.mjs                   ← Tailwind styling theme definitions
-└── wrangler.json                         ← Cloudflare Pages deployment configuration
+│       ├── index.astro                   ← Route: /
+│       ├── manuscripts.astro             ← Route: /manuscripts/
+│       ├── verification.astro            ← Route: /verification/
+│       ├── contact.astro                 ← Route: /contact/
+│       ├── thanks.astro                  ← Route: /thanks/ (Formspree redirect)
+│       ├── particles/
+│       │   ├── index.astro               ← Route: /particles/
+│       │   ├── proton.astro              ← Route: /particles/proton/
+│       │   ├── leptons.astro             ← Route: /particles/leptons/
+│       │   ├── photons.astro             ← Route: /particles/photons/
+│       │   └── neutrinos.astro           ← Route: /particles/neutrinos/
+│       └── visual-models/
+│           ├── index.astro               ← Route: /visual-models/
+│           ├── hubble-refraction.astro   ← Route: /visual-models/hubble-refraction/
+│           ├── quantum-topology.astro    ← Route: /visual-models/quantum-topology/
+│           └── flow-tubes.astro          ← Route: /visual-models/flow-tubes/
+├── .npmrc
+├── astro.config.mjs
+├── package.json
+├── tailwind.config.mjs
+└── wrangler.json
 ```
 
 ---
