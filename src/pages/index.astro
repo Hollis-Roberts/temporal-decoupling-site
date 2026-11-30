@@ -142,37 +142,35 @@ const rosettaStone = [
     </div>
   </section>
 
-<!-- DUAL-FRAME & CAUSAL LAYER CROSS-SECTION SVG -->
-  <section class="py-14 bg-[#0a101d] border-b border-slate-800/80">
+<!-- DUAL-FRAME & CAUSAL LAYER CROSS-SECTION SVG --><!-- DUAL-FRAME & CAUSAL LAYER CROSS-SECTION SVG (RESPONSIVE DESKTOP + MOBILE) -->
+  <section class="py-12 sm:py-14 bg-[#0a101d] border-b border-slate-800/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-8">
         <h2 class="text-xs font-mono uppercase tracking-widest text-[#dfaa5b] font-semibold">Continuum Architecture</h2>
         <p class="text-2xl sm:text-3xl font-bold text-[#f2ece1] mt-2">The Dual-Frame Postulate &amp; Causal Stratification</p>
       </div>
 
-      <div class="p-4 sm:p-6 rounded-2xl bg-[#111b2e] border border-[#21304d] overflow-x-auto">
-        <svg viewBox="0 0 920 340" class="w-full h-auto min-w-[680px]" role="img" aria-label="Cross-section of the Timeless Sea continuum, Causal Phases B, C, and D, and the sweeping 4D Timeline Hypersurface Sigma">
+      <!-- DESKTOP / TABLET WIDE VIEW (md and up) -->
+      <div class="hidden md:block p-6 rounded-2xl bg-[#111b2e] border border-[#21304d]">
+        <svg viewBox="0 0 920 340" class="w-full h-auto" role="img" aria-label="Cross-section of the Timeless Sea continuum, Causal Phases B, C, and D, and the sweeping 4D Timeline Hypersurface Sigma">
           <defs>
-            <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="0">
+            <linearGradient id="seaGradDesktop" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stop-color="#0a101d"/>
               <stop offset="55%" stop-color="#111b2e"/>
               <stop offset="100%" stop-color="#17243c"/>
             </linearGradient>
-            <linearGradient id="sigmaGlow" x1="0" y1="0" x2="1" y2="0">
+            <linearGradient id="sigmaGlowDesktop" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stop-color="#7cc4e8" stop-opacity="0"/>
               <stop offset="85%" stop-color="#7cc4e8" stop-opacity="0.18"/>
               <stop offset="100%" stop-color="#7cc4e8" stop-opacity="0.45"/>
             </linearGradient>
-            <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <marker id="arrowCyanDesktop" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#7cc4e8"/>
-            </marker>
-            <marker id="arrowBrass" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#dfaa5b"/>
             </marker>
           </defs>
 
           <!-- Outer Substrate Frame -->
-          <rect x="10" y="10" width="900" height="320" rx="10" fill="url(#seaGrad)" stroke="#21304d" stroke-width="1.5"/>
+          <rect x="10" y="10" width="900" height="320" rx="10" fill="url(#seaGradDesktop)" stroke="#21304d" stroke-width="1.5"/>
 
           <!-- Header Bar -->
           <text x="30" y="38" fill="#dfaa5b" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">
@@ -205,9 +203,9 @@ const rosettaStone = [
           <text x="525" y="324" fill="#9ba8bf" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">Stationary 3D Flow-Tube Locus</text>
 
           <!-- Sweeping 4D Timeline Hypersurface (Sigma) -->
-          <rect x="615" y="54" width="42" height="258" fill="url(#sigmaGlow)"/>
+          <rect x="615" y="54" width="42" height="258" fill="url(#sigmaGlowDesktop)"/>
           <line x1="657" y1="48" x2="657" y2="316" stroke="#7cc4e8" stroke-width="3"/>
-          <line x1="657" y1="182" x2="705" y2="182" stroke="#7cc4e8" stroke-width="2" marker-end="url(#arrowCyan)"/>
+          <line x1="657" y1="182" x2="705" y2="182" stroke="#7cc4e8" stroke-width="2" marker-end="url(#arrowCyanDesktop)"/>
 
           <!-- 1st-Person Observer Callout Box -->
           <rect x="716" y="74" width="176" height="218" rx="8" fill="#0a101d" stroke="#7cc4e8" stroke-width="1.2"/>
@@ -221,6 +219,82 @@ const rosettaStone = [
           <text x="730" y="234" fill="#9ba8bf" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Slices static 3D worldlines</text>
           <text x="730" y="250" fill="#9ba8bf" font-family="Plus Jakarta Sans, sans-serif" font-size="11">into emergent mass, charge</text>
           <text x="730" y="266" fill="#9ba8bf" font-family="Plus Jakarta Sans, sans-serif" font-size="11">(q = e sin θ), and time.</text>
+        </svg>
+      </div>
+
+      <!-- MOBILE PORTRAIT VIEW (below md) -->
+      <div class="block md:hidden p-3 rounded-2xl bg-[#111b2e] border border-[#21304d]">
+        <svg viewBox="0 0 380 560" class="w-full h-auto" role="img" aria-label="Mobile vertical diagram of the Timeless Sea, Causal Phases B, C, and D, and the sweeping Timeline Hypersurface Sigma">
+          <defs>
+            <linearGradient id="sigmaGlowMobile" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7cc4e8" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#7cc4e8" stop-opacity="0.32"/>
+            </linearGradient>
+            <marker id="arrowCyanMobile" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#7cc4e8"/>
+            </marker>
+          </defs>
+
+          <!-- Outer Substrate Frame -->
+          <rect x="6" y="6" width="368" height="548" rx="10" fill="#0a101d" stroke="#21304d" stroke-width="1.5"/>
+
+          <!-- Header -->
+          <text x="20" y="28" fill="#dfaa5b" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">
+            3RD-PERSON SUBSTRATE: THE TIMELESS SEA
+          </text>
+          <text x="20" y="44" fill="#9ba8bf" font-family="JetBrains Mono, monospace" font-size="10">
+            ρ₀ = 6.7×10¹⁷ kg/m³ · P₀ = 6.022×10³⁴ Pa
+          </text>
+
+          <!-- Phase B Band -->
+          <rect x="18" y="56" width="344" height="92" rx="6" fill="#0e1626" stroke="#21304d"/>
+          <text x="30" y="76" fill="#7cc4e8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">PHASE B · COSMIC VOID (Γ → 0)</text>
+          <text x="30" y="95" fill="#f2ece1" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Tier 3 CMB Baseline: 66.99 km/s/Mpc</text>
+          <text x="30" y="113" fill="#9ba8bf" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Fast proper-time rate T(ρ) = βρ⁰·⁰⁴⁴</text>
+          <text x="30" y="133" fill="#687a99" font-family="JetBrains Mono, monospace" font-size="10.5">Single-locus seed (L_c = 1)</text>
+
+          <!-- Phase C Band -->
+          <rect x="18" y="158" width="344" height="92" rx="6" fill="#111b2e" stroke="#21304d"/>
+          <text x="30" y="178" fill="#52d19c" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">PHASE C · COSMIC WEB BUFFER</text>
+          <text x="30" y="197" fill="#f2ece1" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Tier 2 TRGB / Lensing (÷ M): 69.95 km/s/Mpc</text>
+          <text x="30" y="215" fill="#9ba8bf" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Intermediate refractive shear envelope</text>
+          <text x="30" y="235" fill="#687a99" font-family="JetBrains Mono, monospace" font-size="10.5">Two-strand buffer helix (L_c = 2)</text>
+
+          <!-- Phase D Band -->
+          <rect x="18" y="260" width="344" height="98" rx="6" fill="#17243c" stroke="#384d73"/>
+          <text x="30" y="280" fill="#dfaa5b" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">PHASE D · GALACTIC WELL (Γ → 1)</text>
+          <text x="30" y="299" fill="#f2ece1" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Tier 1 Local Anchor: 73.04 km/s/Mpc</text>
+          <text x="30" y="317" fill="#9ba8bf" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Gravity push: g = −(1/ρ₀)∇P</text>
+          <text x="30" y="339" fill="#dfaa5b" font-family="JetBrains Mono, monospace" font-size="10.5">Locked 3-locus baryon (L_c = 3 · 938.27 MeV)</text>
+
+          <!-- Stationary Flow-Tube Worldline spanning B -> C -> D on right side -->
+          <line x1="316" y1="66" x2="334" y2="346" stroke="#f2ece1" stroke-width="2.5" stroke-dasharray="5,4"/>
+          <circle cx="320" cy="102" r="5" fill="#f0b14b"/>
+          <circle cx="325" cy="204" r="5" fill="#5fd0f5"/>
+          <circle cx="331" cy="308" r="7" fill="#dfaa5b" stroke="#f2ece1" stroke-width="1.5"/>
+
+          <!-- Sweeping 4D Timeline Hypersurface (Sigma) -->
+          <rect x="18" y="358" width="344" height="22" fill="url(#sigmaGlowMobile)"/>
+          <line x1="18" y1="380" x2="362" y2="380" stroke="#7cc4e8" stroke-width="3"/>
+          <line x1="190" y1="380" x2="190" y2="412" stroke="#7cc4e8" stroke-width="2" marker-end="url(#arrowCyanMobile)"/>
+
+          <!-- 1st-Person Observer Frame Box -->
+          <rect x="18" y="420" width="344" height="120" rx="8" fill="#0e1626" stroke="#7cc4e8" stroke-width="1.2"/>
+          <text x="32" y="443" fill="#7cc4e8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">
+            1ST-PERSON OBSERVER FRAME (Σ)
+          </text>
+          <text x="32" y="464" fill="#f2ece1" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600">
+            4D Timeline Membrane · c = √(P₀/ρ₀) ≈ 2.9979×10⁸ m/s
+          </text>
+          <text x="32" y="486" fill="#9ba8bf" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">
+            Sweeps across stationary 3D flow-tube loci, projecting
+          </text>
+          <text x="32" y="504" fill="#9ba8bf" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">
+            emergent mass, charge (q = e sin θ), and proper time.
+          </text>
+          <text x="32" y="526" fill="#dfaa5b" font-family="JetBrains Mono, monospace" font-size="10.5">
+            Master-Lock Invariant: M = 1.0442
+          </text>
         </svg>
       </div>
     </div>
