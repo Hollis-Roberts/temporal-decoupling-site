@@ -93,6 +93,13 @@ The website is built with **Astro 6** and **Tailwind CSS**, designed for static 
 temporal-decoupling-site/
 ├── public/
 │   ├── favicon.svg
+│   ├── apple-touch-icon.png
+│   ├── favicon-96x96.png
+│   ├── favicon.ico
+│   ├── robots.txt
+│   ├── site.webmanifest
+│   ├── web-app-manifest-192x192.png
+│   ├── web-app-manifest-512x512.png
 │   ├── papers/                           ← Public manuscript PDFs
 │   │   ├── paper-1-substrate-mechanics.pdf
 │   │   ├── sub-paper-a-hadronic-mass.pdf
@@ -108,6 +115,8 @@ temporal-decoupling-site/
 │       ├── index.astro                   ← Route: /
 │       ├── manuscripts.astro             ← Route: /manuscripts/
 │       ├── verification.astro            ← Route: /verification/
+│       ├── sitemap.xml                   ← Route: /
+sitemap.xml/
 │       ├── contact.astro                 ← Route: /contact/
 │       ├── thanks.astro                  ← Route: /thanks/ (Formspree redirect)
 │       ├── particles/
